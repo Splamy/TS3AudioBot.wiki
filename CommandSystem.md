@@ -103,14 +103,14 @@ The system will by default execute commands lazily from left to right. Lets take
 ```
 !print (!list load .queue) (!list show)
 ```
-We start at `!print` but print has two parameter which have to be executed first. We start at the first `!list load .queue` which only has two static parameter, so it can be executed. Now the second parameter `!list show` which, again, has only static parameter and can be executed. Now all parameter of `!print` have been evaluated and print can be run.  
+We start at `!print` but print has two parameter which have to be executed first. We start at the first `!list load .queue` which only has two static parameter, so it can be executed. Now the second parameter `!list show` which -again- has only one static parameter and can be executed. Now all parameter of `!print` have been evaluated and print can be run.  
 So this chained command actually loads the playlist named '.queue' and shows the content in one call.
 
-Here's  bit more complex example:
+Here's a bit more complex example:
 ```
 !if (!rng 1 10) == 6 (!kickme (!if (!rng 1 2) == 1 near far)) (!print "You're lucky")
 ```
-We start at the `!if` command, before the if command executes, we need to look at the parameters. The first parameter is `(!rng 1 10)` which itself has two static parameter and can be executed. Then the second and third parameter are static namely `==` and `6`. Lets say we got a '6' from the `rng` so the 'true' branch will be executed. The next command therefore is `!kickme`. kickme can have an optional parameter so the first parameter has to be executed before we can continue in kickme. `!if` will now execute by the same scheme as the big if and either return `near` or `far` which will be passed to kickme.
+We start at the `!if` command, before the if command executes, we need to look at the parameter. The first parameter is `(!rng 1 10)` which itself has two static parameter and can be executed. Then the second and third parameter are static, `==` and `6`. Lets say we got a '6' from the `rng` so the 'true' branch will be executed. The next command therefore is `!kickme`. kickme can have an optional parameter so the first parameter has to be executed before we can continue in kickme. `!if` will now execute by the same scheme as the 'big if' and either return `near` or `far` which will then be passed to kickme.
 
 ###Parenthesis ommiting
 ```
