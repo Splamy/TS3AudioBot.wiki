@@ -58,7 +58,8 @@ for example should all match to
 ```
 This works by picking the command with the most matching characters.
 So the last example would match on `hi_s__tor lat___` with 6 and 3 characters. Therefore the best match is `history` and `last`.
-But `!ahistory last 10` will not match since the algorithm is greedy. The word `history` with no 'a' will be filtered out inbefore.
+
+NOTE: `!ahistory last 10` will not match since the algorithm is greedy. The word `history` with no 'a' will be filtered out inbefore.
 
 ### Escaping
 Since spaces seperate parameters you have to quote a string if it has to contain spaces, like this:
@@ -72,7 +73,7 @@ Note that a single quote (without closing quote) will not be interpreted as a co
 ```
 Will rename the bot to `Funky"Name`
 
-On the other hand of you want quotes in an already quoted string you can escape them with a backslash.
+On the other hand if you want quotes in an already quoted string you can escape them with a backslash.
 ```
 !bot name "Funky\" \"Name"
 ```
@@ -92,7 +93,7 @@ Will rename the bot to `(sneaky)`
 A chained subcommand is indicated with `(!...)`; please notice that there must be no space between '(' and '!'
 
 ### Simple chaining
-If you want to combine two command you can easily do that by 'chaining' them. Example:
+If you want to combine two commands you can easily do that by 'chaining' them. Example:
 ```
 !history play (!rng 0 100)
 ```
