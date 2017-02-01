@@ -37,7 +37,7 @@ Some commands have restrictions, like they can only be used in a private chat, o
 
 
 ## Basic commands
-### A Command
+### Command Syntax
 Every command is build up by the following scheme  
 ```
 !<commandname> <parameter1> <parameter2> ...
@@ -78,5 +78,44 @@ On the other hand of you want quotes in an already quoted string you can escape 
 ```
 Will rename the bot to `Funky" "Name`
 
+The last characters which need to be within quotes are '(' and ')', since they are used for command chaining (see further below)
+```
+!bot name "(sneaky)"
+```
+Will rename the bot to `(sneaky)`
 
 ## Command Chaining
+### Chaining syntax
+```
+!<level1_1> (!<level2_1> <param2_1> <param2_2>) <param1_2> (!<level2_2> (!<level3_1>)))
+```
+A chained subcommand is indicated with `(!...)`; please notice that there must be no space between '(' and '!'
+
+### Simple chaining
+If you want to combine two command you can easily do that by 'chaining' them. Example:
+```
+!history play (!rng 0 100)
+```
+This will play a random song from the history by an id between 0 and 100.
+
+###Execution order
+The system will by default execute commands lazily from left to right. Lets take a look at at this simple example
+```
+!print (!list load .queue) (!list show)
+```
+We start at `!print` but print has two parameter which have to be executed first. We start at the first `!list load .queue` which only has two static parameter, so it can be executed. Now the second parameter `!list show` which, again, has only static parameter and can be executed. Now all parameter of `!print` have been evaluated and print can be run.  
+So this chained command actually loads the playlist named '.queue' and shows the content in one call.
+
+Here's  bit more complex example:
+```
+!if (!rng 1 10) == 6 (!kickme (!if (!rng 1 2) == 1 near far)) (!print "You're lucky")
+```
+We start at the `!if` command, before the if command executes, we need to look at the parameters. The first parameter is `(!rng 1 10)` which itself has two static parameter and can be executed. Then the second and third parameter are static namely `==` and `6`. Lets say we got a '6' from the `rng` so the 'true' branch will be executed. The next command therefore is `!kickme`. kickme can have an optional parameter so the first parameter has to be executed before we can continue in kickme. `!if` will now execute by the same scheme as the big if and either return `near` or `far` which will be passed to kickme.
+
+###Parenthesis ommiting
+```
+!print My first number: (!rng 0 100) My second number (!rng 0 100
+```
+All closing brackets can be omitted. Unless you need them semantically like in the example.
+
+On the other hand you can add superfluous closing brackets as much as you want. The will simply be ignored.
