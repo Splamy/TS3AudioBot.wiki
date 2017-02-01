@@ -49,9 +49,17 @@ For more information about a particular command please refer to the [Full Comman
 
 ## Tips 'n Tricks
 ### Json Merge
-If you want to request multiple information in on request you can use the `!json merge` command
-
-/// TODO EXAMPLE ///
+If you want to request multiple information in on request you can use the `!json merge` command. Example:
+```
+http://localhost:8180/api/json/merge/(/loop)/(/repeat)/(/quiz)/(/random)/(/random/seed)
+// Result:
+[ { "Value": false },
+  { "Value": false },
+  { "Value": false },
+  { "Value": true },
+  { "Value": "aezalnb" } ]
+```
+will return an array of all subcommands which return an json object.
 
 ### AST Parser
 To see how a command is parsed you can use `!parse` to get an abstract syntax tree (=AST)
