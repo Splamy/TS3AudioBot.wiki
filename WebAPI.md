@@ -27,10 +27,10 @@ http://localhost:8180/api/history/title/Text%20with%20Spaces%2FSlashes
 This will search for all songs containing `Text with Spaces/Slashes` in the title.
 
 Quoted strings are not used in API calls since the syntax is not ambiguous anymore with URL Encoding.
-E.g. use ')' when you want to close a subcommand, use `%29` when you want the closing bracket character.
+E.g. use `)` when you want to close a subcommand, use `%29` when you want the closing bracket character.
 
 ### Command chaining
-The command chaining works exactly like from the TeamSpeak chat, except ' ' is replaced with '/' and '(!' is replaced with `(/`
+The command chaining works exactly like from the TeamSpeak chat, except ` ` (space) is replaced with `/` (forward slash) and `(!` is replaced with `(/`
 
 An example:
 ```
