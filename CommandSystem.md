@@ -43,6 +43,24 @@ Every command is build up by the following scheme
 !<commandname> <parameter1> <parameter2> ...
 ```
 
+### The help command
+Whenever you feel lost or don't know how a command works you can send
+```
+!help <commandname>
+```
+to get more information
+
+### Subcommands
+Sone commands have so called 'subcommands', for example
+```
+!history play <num>
+!history rename <old> <new>
+!history last
+!history clean removedefective
+//etc.
+```
+We created them to keep commands logically together so you can find them better. As always when you dont know which subcommands are available simply write `!help <commandname>`
+
 ### Command matching
 The string matcher can still find the correct command for you even if you misspell it. This way
 ```
@@ -90,7 +108,7 @@ Will rename the bot to `(sneaky)`
 ```
 !<level1_1> (!<level2_1> <param2_1> <param2_2>) <param1_2> (!<level2_2> (!<level3_1>)))
 ```
-A chained subcommand is indicated with `(!...)`; please notice that there must be no space between '(' and '!'
+A chained command is indicated with `(!...)`; please notice that there must be no space between '(' and '!'
 
 ### Simple chaining
 If you want to combine two commands you can easily do that by 'chaining' them. Example:
