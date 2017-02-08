@@ -41,7 +41,7 @@ http://localhost:8180/api/history/play/(/rng/0/100)
 # Available API functions
 The (almost) entire command list from the bot is also available from the web api.
 
-For more information about a particular command please refer to the [Full Command List](https://github.com/Splamy/TS3AudioBot/wiki/CommandSystem#existing-commands)
+For more information about a particular command please refer to the [Full Command List](CommandSystem#existing-commands)
 
 # Authentication
 (In progress)
