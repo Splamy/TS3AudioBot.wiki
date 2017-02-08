@@ -1,6 +1,4 @@
-# The CommandSystem
-
-## Existing commands
+# Existing commands
 All in all, the bot is fully operable only via chat (and actually only via chat).  
 Commands are invoked with !command.  
 Some commands have restrictions, like they can only be used in a private chat, only in public chat, or need admin rights.
@@ -36,21 +34,21 @@ Some commands have restrictions, like they can only be used in a private chat, o
 * *volume*: Sets the volume level of the music.
 
 
-## Basic commands
-### Command Syntax
+# Basic commands
+## Command Syntax
 Every command is build up by the following scheme  
 ```
 !<commandname> <parameter1> <parameter2> ...
 ```
 
-### The help command
+## The help command
 Whenever you feel lost or don't know how a command works you can send
 ```
 !help <commandname>
 ```
 to get more information
 
-### Subcommands
+## Subcommands
 Sone commands have so called 'subcommands', for example
 ```
 !history play <num>
@@ -61,7 +59,7 @@ Sone commands have so called 'subcommands', for example
 ```
 We created them to keep commands logically together so you can find them better. As always when you dont know which subcommands are available simply write `!help <commandname>`
 
-### Command matching
+## Command matching
 The string matcher can still find the correct command for you even if you misspell it. This way
 ```
 !historyy lastt 10
@@ -79,7 +77,7 @@ So the last example would match on `hi_s__tor lat___` with 6 and 3 characters. T
 
 NOTE: `!ahistory last 10` will not match since the algorithm is greedy. The word `history` with no 'a' will be filtered out inbefore.
 
-### Escaping
+## Escaping
 Since spaces seperate parameters you have to quote a string if it has to contain spaces, like this:
 ```
 !history rename 123 "New Song Name"
@@ -103,21 +101,21 @@ The last characters which need to be within quotes are '(' and ')', since they a
 ```
 Will rename the bot to `(sneaky)`
 
-## Command Chaining
-### Chaining syntax
+# Command Chaining
+## Chaining syntax
 ```
 !<level1_1> (!<level2_1> <param2_1> <param2_2>) <param1_2> (!<level2_2> (!<level3_1>)))
 ```
 A chained command is indicated with `(!...)`; please notice that there must be no space between '(' and '!'
 
-### Simple chaining
+## Simple chaining
 If you want to combine two commands you can easily do that by 'chaining' them. Example:
 ```
 !history play (!rng 0 100)
 ```
 This will play a random song from the history by an id between 0 and 100.
 
-###Execution order
+##Execution order
 The system will by default execute commands lazily from left to right. Lets take a look at at this simple example
 ```
 !print (!list load .queue) (!list show)
@@ -131,7 +129,7 @@ Here's a bit more complex example:
 ```
 We start at the `!if` command, before the if command executes, we need to look at the parameter. The first parameter is `(!rng 1 10)` which itself has two static parameter and can be executed. Then the second and third parameter are static, `==` and `6`. Lets say we got a '6' from the `rng` so the 'true' branch will be executed. The next command therefore is `!kickme`. kickme can have an optional parameter so the first parameter has to be executed before we can continue in kickme. `!if` will now execute by the same scheme as the 'big if' and either return `near` or `far` which will then be passed to kickme.
 
-###Parenthesis ommiting
+##Parenthesis ommiting
 ```
 !print My first number: (!rng 0 100) My second number (!rng 0 100
 ```
