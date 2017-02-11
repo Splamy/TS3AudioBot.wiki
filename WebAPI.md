@@ -1,14 +1,14 @@
 # Calling API functions
 First make sure the `WebData::EnableApi` setting is set to `true` so that the websever runs.
 
-To access the API via your domain, make sure it is listed in the `WebData::HostAddress` setting. (This is a space seperated list)
+To access the API via your domain, make sure it is listed in the `WebData::HostAddress` setting (this is a space seperated list).
 
 ## API call syntax
 The API address is
 ```
 http://<address:port>/api/<command>/<param1>/<param2>
 ```
-where `<address:port>` is your server address and the configured port (default `8180`)
+where `<address:port>` is your server address and the configured port (default `8180`).
 
 ## Simple API call
 ```
@@ -17,7 +17,7 @@ http://localhost:8180/api/history/last/10
 This will get a JSON array with the last 10 played songs.
 
 ## Escaping
-All parameter need to be URL Encoded (see [here](http://www.w3schools.com/tags/ref_urlencode.asp) or [here](https://en.wikipedia.org/wiki/Percent-encoding))
+All parameter need to be URL Encoded (see [here](http://www.w3schools.com/tags/ref_urlencode.asp) or [here](https://en.wikipedia.org/wiki/Percent-encoding)).
 
 For example if you want a parameter with a space or slash it would look like that:
 ```
@@ -29,7 +29,7 @@ Quoted strings are not used in API calls since the syntax is not ambiguous anymo
 E.g. use `)` when you want to close a subcommand, use `%29` when you want the closing bracket character.
 
 ## Command chaining
-The command chaining works exactly like from the TeamSpeak chat, except ` ` (space) is replaced with `/` (forward slash) and `(!` is replaced with `(/`
+The command chaining works exactly like from the TeamSpeak chat, except ` ` (space) is replaced with `/` (forward slash) and `(!` is replaced with `(/`.
 
 An example:
 ```
@@ -41,7 +41,7 @@ http://localhost:8180/api/history/play/(/rng/0/100)
 # Available API functions
 The (almost) entire command list from the bot is also available from the web api.
 
-For more information about a particular command please refer to the [Full Command List](CommandSystem#existing-commands)
+For more information about a particular command please refer to the [Full Command List](CommandSystem#existing-commands).
 
 # Authentication
 There are two ways to authenticate an API call. [Basic](https://en.wikipedia.org/wiki/Basic_access_authentication) (BA) and [Digest](https://en.wikipedia.org/wiki/Digest_access_authentication) (DA). While the BA is RFC conform, the DA has a slight modification.
@@ -51,24 +51,24 @@ To get started write in teamspeak with the identity you want to get API access `
 ```
 Base64EncodedPublicTs3Id=:ts3ab:RandomTokenABCDEFGHIJKLMONO
 ```
-The string is logically seperated into three parts by semicolons. The first part is your ts3 public unique Id (you can also look it up under Tools>Identities>Unique ID), this will be your `username`. The second part is the so called `realm`. And the third part is your `access token`. **Make sure to keep this part private**
+The string is logically seperated into three parts by semicolons. The first part is your ts3 public unique Id (you can also look it up under Tools>Identities>Unique ID), this will be your `username`. The second part is the so called `realm`. And the third part is your `access token`. **Make sure to keep this part private**.
 
 ## Basic Authentication
 Use BA **only** when you have HTTPS set up or work on safe localhost environment.
 
-To authenticate simply set the HTTP authorization header like that
+To authenticate simply set the HTTP authorization header like that:
 ```
 Authorization: Basic base64(<username>:<token>)
 ```
-Exmaple with `Base64EncodedPublicTs3Id=` as username and `RandomTokenABCDEFGHIJKLMONO` as token:
+Example with `Base64EncodedPublicTs3Id=` as username and `RandomTokenABCDEFGHIJKLMONO` as token:
 ```
 Authorization: Basic QmFzZTY0RW5jb2RlZFB1YmxpY1RzM0lkPTpSYW5kb21Ub2tlbkFCQ0RFRkdISUpLTE1PTk8=
 ```
 
 ## Digest Authentication
-The DA is a somewhat safe alternative to HTTPS, it will prevent exposing the token but is still unencrypted and susceptible to some attacks (see wikipedia article)
+The DA is a somewhat safe alternative to HTTPS, it will prevent exposing the token but is still unencrypted and susceptible to some attacks (see wikipedia article).
 
-For each request you will need a nonce; you can it with `!api nonce`. Alternatively you can send an request to any api url with only the username set in the DA `Authorization` header.
+For each request you will need a nonce; you can get it with `!api nonce`. Alternatively you can send a request to any api url with only the username set in the DA `Authorization` header.
 ```
 //Request-Header:
 Authorization: Digest username="<username>"
@@ -123,6 +123,6 @@ http://localhost:8180/api/json/merge/(/loop)/(/repeat)/(/quiz)/(/random)/(/rando
 will return an array of all subcommands which return an json object.
 
 ## AST Parser
-To see how a command is parsed you can use `!parse` to get an abstract syntax tree (=AST)
+To see how a command is parsed you can use `!parse` to get an abstract syntax tree (=AST).
 
 /// TODO EXAMPLE ///
