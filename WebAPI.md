@@ -66,17 +66,25 @@ Authorization: Basic QmFzZTY0RW5jb2RlZFB1YmxpY1RzM0lkPTpSYW5kb21Ub2tlbkFCQ0RFRkd
 ```
 
 ## Digest Authentication
-The DA is a somewhat safe alternative to HTTPS, it will prevent unauthorized access but is unencrypted and susceptible to some attacks (see wikipedia article)
+The DA is a somewhat safe alternative to HTTPS, it will prevent exposing the token but is still unencrypted and susceptible to some attacks (see wikipedia article)
 
-For each request you will need a nonce; you can it with `!api nonce`.
-Then you have to generate a hash the following way:
+For each request you will need a nonce; you can it with `!api nonce`. Alternatively you can send an request to any api url with only the username set in the DA `Authorization` header.
+```
+//Request-Header:
+Authorization: Digest username="<username>"
+
+//Answer-Header:
+WWW-Authenticate: Digest realm="ts3ab" nonce="<nonce>"
+```
+
+Then you can generate the response the following way:
 ```
 HA1=MD5(username:realm:token)
 HA2=MD5(method:digestURI)
 response=MD5(HA1:nonce:HA2)
 ```
 
-You might notice that the unhashed HA1 is exactly the string you get from `!api token`, also none of those parameters changes per request so you can safely cache the final HA1.
+You might notice that the unhashed HA1 is exactly the string you get from `!api token`, also none of those parameters change per request so you can safely cache HA1.
 
 Now to HA2; `method` is the HTTP request method verb, so for the Bot always `GET`. `digestURI` is the part of the uri starting after the domain/address.
 
@@ -98,7 +106,7 @@ HA1 = 91f60aaa92a623a81ff8aaeef0247824
 HA2 = e5cd3eeb59f99878c812f96f44f3bc83
 ```
 
-With each successfully authenticated request your current nonce will get invalidated and you'll get a new nonce in the response header `NextNonce`.
+With each successfully authenticated request your current nonce will get invalidated and you'll get a new nonce in the response header `WWW-Authenticate`, same as when requesting a new nonce. Each user can have up to 100 simultaneus nonces.
 
 # Tips 'n Tricks
 ## Json Merge
