@@ -115,7 +115,7 @@ If you want to combine two commands you can easily do that by 'chaining' them. E
 ```
 This will play a random song from the history by an id between 0 and 100.
 
-##Execution order
+## Execution order
 The system will by default execute commands lazily from left to right. Lets take a look at at this simple example
 ```
 !print (!list load .queue) (!list show)
@@ -129,7 +129,7 @@ Here's a bit more complex example:
 ```
 We start at the `!if` command, before the if command executes, we need to look at the parameter. The first parameter is `(!rng 1 10)` which itself has two static parameter and can be executed. Then the second and third parameter are static, `==` and `6`. Lets say we got a '6' from the `rng` so the 'true' branch will be executed. The next command therefore is `!kickme`. kickme can have an optional parameter so the first parameter has to be executed before we can continue in kickme. `!if` will now execute by the same scheme as the 'big if' and either return `near` or `far` which will then be passed to kickme.
 
-##Parenthesis ommiting
+## Parenthesis ommiting
 ```
 !print My first number: (!rng 0 100) My second number (!rng 0 100
 ```
