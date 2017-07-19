@@ -1,4 +1,4 @@
-The rights system is your way to permit (or deny) calling functions of the bot.
+The rights system is your way to permit (or deny) users calling botcommands and much more.
 
 # The Rights File
 The rights file is stored in a format called TOML. You can look up the syntax specifications at the [official TOML Repository](https://github.com/toml-lang/toml)
