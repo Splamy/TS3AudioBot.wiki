@@ -47,7 +47,7 @@ Matcher can be declared like `"+"` and `"-"` anywhere in a rule, but preferably 
 [[rule]]
     # example matcher
     groupid = [ 42, 44 ]
-    useruid = [ "dSfh936m9Gu3gserh=" ]
+    useruid = [ "VG90YWxseU5vdEZha2U=" ]
 
     "+"= ["A", "B"]
 ```
@@ -75,7 +75,7 @@ You have seen that multiple matcher in the same rule work like OR, with nested r
 
     # second level rule
     [[rule.rule]]
-        useruid = [ "dSfh936m9Gu3gserh=" ]
+        useruid = [ "VG90YWxseU5vdEZha2U=" ]
         "+"= ["C"]
         "-"= ["B"]
 ```
