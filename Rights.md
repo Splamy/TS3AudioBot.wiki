@@ -74,7 +74,7 @@ You have seen that multiple matcher in the same rule work like OR, with nested r
     "+"= ["A", "B"]
 
     # second level rule
-    [[rule]]
+    [[rule.rule]]
         useruid = [ "dSfh936m9Gu3gserh=" ]
         "+"= ["C"]
         "-"= ["B"]
@@ -98,14 +98,14 @@ Example:
     "+" = [ "A", "B" ]
     # "-" declarations without parent declaratons are useless
 
-    [[rule]]
+    [[rule.rule]]
         "+" = [ "C", "D" ]
         "-" = [ "A" ]
 
 [[rule]]
     "+" = [ "E" ]
 
-    [[rule]]
+    [[rule.rule]]
         "-" = [ "B" ]
 ```
 Let's assume all rules including their nested rules match.  
