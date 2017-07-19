@@ -7,7 +7,7 @@ The rights file is stored in a format called TOML. You can look up the syntax sp
 Each rule declares what a user can and cannot do.  
 A user can match to multiple rules when making a request.
 
-All each rule is build up like that:
+Each rule is build up like that:
 ```
 [[rule]]
     # stuff for first rule
