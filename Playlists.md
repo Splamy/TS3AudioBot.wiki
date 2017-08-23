@@ -1,5 +1,6 @@
 # Managing Playlists
-All playlist related commands start with `!list`, if you need help for a command, you can just execute `!help list` or `!help list add`, ...
+All playlist related commands start with `!list`, if you need help for a command, you can just execute `!help list` or `!help list add`, ...  
+The saved playlists are stored in a folder, which can be configured with `PlaylistManager::PlaylistPath` in the config file.
 
 * `!list get <link>` Add a playlist from a folder, YouTube or other platforms
 * `!list list` List all existing playlists
