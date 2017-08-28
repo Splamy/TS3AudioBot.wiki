@@ -81,11 +81,11 @@ You have seen that multiple matcher in the same rule work like OR, with nested r
 ```
 
 Ok, there a multiple things happening here.
-Firstly the new matching order: The first rule will match when a user is in group 42 or 44.
+1. _The new matching order_: The first rule will match when a user is in group 42 or 44.
 The second group will additionally match _only_ when the user also has the specified uid.  
-Second nested permission calculation: When only the first rule matches permissions are granted just as we already know.
+1. _Nested permission calculation_: When only the first rule matches permissions are granted just as we already know.
 When the second group additionally matches, all its `"-"` declarations will revoke `"+"` declarations of all parent rules in this hierachy.  
-In this example the used would be left with "A" and "C".
+In this example the user would be left with "A" and "C".
 You can nest rules as deep as you want.
 
 ## Merging rules
