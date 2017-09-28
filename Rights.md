@@ -8,7 +8,7 @@ Each rule declares what a user can and cannot do.
 A user can match to multiple rules when making a request.
 
 Each rule is build up like that:
-```
+```toml
 [[rule]]
     # stuff for first rule
 
@@ -21,7 +21,7 @@ You can have as many seperate rules as you want this way.
 
 ## Declarations
 A rule can add and revoke permissions like that:
-```
+```toml
 [[rule]]
     # permissions added to the "+" attribute are granted
     "+"= ["A", "B"]
@@ -43,7 +43,7 @@ You will be warned when you create other rules without matcher.
 Warnings can be ignored, but at your own risk.
 
 Matcher can be declared like `"+"` and `"-"` anywhere in a rule, but preferably at the top.
-```
+```toml
 [[rule]]
     # example matcher
     groupid = [ 42, 44 ]
@@ -66,7 +66,7 @@ Currently available matcher are
 ## Nesting Rules
 You have seen that multiple matcher in the same rule work like OR, with nested rules you will now get AND-statements
 
-```
+```toml
 # first level rule
 [[rule]]
     # stuff for first level rule...
@@ -93,7 +93,7 @@ When a user gets matched two or more rules at a call all those rules will be mer
 This process is pretty straight forward. After all nesting calculations have been done all remaining `"+"` declarations are simply added up.
 
 Example:
-```
+```toml
 [[rule]]
     "+" = [ "A", "B" ]
     # "-" declarations without parent declaratons are useless
@@ -117,7 +117,7 @@ Finally all rules will be added and the result is [ "B", "C", "D", "E" ].
 Groups are a convenient way to group a set of permissions together.
 
 Group names have to start with an `$`. They are declared like this
-```
+```toml
 ["$name"]
     "+" = [ "A" ]
 ```
@@ -125,7 +125,7 @@ Same as rules, groups can also be nested with the same permission calculations a
 Groups must always have a unique name within their scope. The scope is always defined as the current rule the group is defined on or nested deeper.
 
 You can then include groups in other rules or even in other groups with an `include` statement;
-```
+```toml
 [[rule]]
     include = [ "$name" ]
 
@@ -153,7 +153,7 @@ Additional permissions currently are:
 # Tips 'n Tricks
 ## Short declaration form
 All matcher, includes, "+", "-" have a short form for when you only have one value on the right.
-```
+```toml
 # So instead of
 "+" = [ "A" ]
 # you can simply write
