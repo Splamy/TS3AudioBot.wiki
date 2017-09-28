@@ -111,7 +111,7 @@ With each successfully authenticated request your current nonce will get invalid
 # Tips 'n Tricks
 ## Json Merge
 If you want to request multiple information in on request you can use the `!json merge` command. Example:
-```
+```json
 http://localhost:8180/api/json/merge/(/loop)/(/repeat)/(/quiz)/(/random)/(/random/seed)
 // Result:
 [ { "Value": false },
