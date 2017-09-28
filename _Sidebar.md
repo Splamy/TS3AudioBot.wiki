@@ -5,6 +5,11 @@
 * [Basic commands](CommandSystem#basic-commands)
 * [Command Chaining](CommandSystem#command-chaining)
 
+# [[Plugins]]
+* [Getting started](Plugins#getting-started)
+* [Command Plugins](Plugins#command-plugins)
+* [Resource Factories](Plugins#resource-factories)
+
 # [[WebAPI]]
 * [Calling API functions](WebAPI#calling-api-functions)
 * [Available API functions](WebAPI#available-api-functions)
