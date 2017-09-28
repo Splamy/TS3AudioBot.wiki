@@ -38,6 +38,7 @@ Both can take for the `<plugin>` parameter either the currently assigned id or t
 To start with a simple plugin create an empty file and call it `MyPlugin.cs`  
 This is the mimimalistic base structure:
 ```csharp
+using TS3AudioBot;
 using TS3AudioBot.Plugins;
 
 namespace MyNamespace
