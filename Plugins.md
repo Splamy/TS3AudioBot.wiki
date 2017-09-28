@@ -3,7 +3,7 @@ To get started create a folder like `Plugins` and set the `PluginManager::Plugin
 
 ## Avaiable Hooks
 There are two different kinds of classes you can extend the bot with:
-- `IPlugin` The universal extention tool for commands and new functionality
+- `ITabPlugin` The universal extention tool for commands and new functionality
 - `IFactory` A provider to resolve links for the commands `!play` and `!playlist`
 
 ## Storing Plugins
@@ -34,7 +34,7 @@ When a file gets deleted or renamed the id will be freed (and a new one associat
 You can load and unload your plugins with `!plugin load <plugin>` and `!plugin unload <plugin>`.
 Both can take for the `<plugin>` parameter either the currently assigned id or the complete file name.
 
-# IPlugin
+# Command Plugins
 To start with a simple plugin create an empty file and call it `MyPlugin.cs`  
 This is the mimimalistic base structure:
 ```csharp
