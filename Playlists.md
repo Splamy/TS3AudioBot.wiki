@@ -17,5 +17,7 @@ First, load a playlist using `!list load <name>`, then you can edit it using the
 * `!list item move <from> <to>` Move an item to another position e. g. `!list item move from 2 5`
 * `!list item delete <index>` Delete an item from the current playlist e. g. `!list item delete 1`
 
-TODO: Explain special lists: .queue, .trash
-How to create new lists.
+TODO:
+- Explain special lists: .queue, .trash
+- Add support for m3u playlists
+- How to create new lists.
