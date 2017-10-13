@@ -1,4 +1,5 @@
 # [TS3AudioBot](Home)
+* [Playlists](Playlists)
 
 # [[CommandSystem]]
 * [Existing commands](CommandSystem#existing-commands)
