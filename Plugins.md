@@ -184,6 +184,7 @@ namespace Example
     }
 }
 ```
+NOTE: Some event's of the low-level library return arrays because the teamspeak server queues them and sents multiple at once. Just use a foreach loop to work through each event.
 
 # Resource Factories
 [TODO]
