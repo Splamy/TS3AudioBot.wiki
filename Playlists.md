@@ -19,5 +19,5 @@ First, load a playlist using `!list load <name>`, then you can edit it using the
 
 TODO:
 - Explain special lists: .queue, .trash
-- Add support for m3u playlists
+- ~~Add support for m3u playlists~~ (Added with https://github.com/Splamy/TS3AudioBot/commit/21d385740f2939375c5245b9e77ccda9470adde7 )
 - How to create new lists.
