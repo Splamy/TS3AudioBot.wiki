@@ -11,6 +11,7 @@ There are two ways to add your plugin to the bot.
 1. For quick and dirty testing you can simply add a `*.cs` file into the plugin folder and the bot will automatically compile it for you when requested.
 *Note* that the itegrated compiler only supports the C# language specification up to 4.0!
 2. The usual way is to place any .NET `*.dll` or `*.exe` (will be treated like a library) into the plugins folder.
+Note: If you want your new plugin to autoload, just create a new file `YourPluginName.Extension.status` and add a `1` as it's content.
 
 ## Listing plugins
 To list all your plugins simply send `!plugin list` to the bot.
@@ -116,6 +117,73 @@ A function can return `void`, `string` or `JsonObject`.
   - `JsonSingleObject` will generate `{ ... }`, use this if you want to serialize an entire object.
   - `JsonArray` can be used for an array of values or objects
   - `JsonError` should not be used. The commandsystem will generate this type for you when you throw a `CommandException`. 
+
+## Teamspeak Functions and Events
+
+### High Level
+Some functions and events of TS3Client library already got wrapped for easy access and use.
+You can view them with your mainbot's `.QueryConnection` attribute. Example:
+```c#
+using System;
+using TS3AudioBot;
+using TS3AudioBot.Plugins;
+using TS3Client;
+using TS3Client.Commands;
+using TS3Client.Full;
+
+namespace Example
+{
+    public class Example : ITabPlugin {
+        private MainBot bot;
+        public void Initialize(MainBot mainBot)
+        {
+            bot = mainBot;
+            bot.QueryConnection.OnClientConnect += QueryConnection_OnClientConnect;
+        }
+        private void QueryConnection_OnClientConnect(object sender, TS3Client.Messages.ClientEnterView e) {
+            bot.QueryConnection.SendMessage("Hello, you just connected to this server", e.InvokerId);
+        }
+        public void Dispose() {
+            bot.QueryConnection.OnClientConnect -= QueryConnection_OnClientConnect;
+        }
+    }
+}
+```
+### Low Level
+The more low-level functions and events are only available by using "mainBot.QueryConnection.GetLowLibrary<Ts3FullClient>();" Example: 
+```c#
+using System;
+using TS3AudioBot;
+using TS3AudioBot.Plugins;
+using TS3Client;
+using TS3Client.Commands;
+using TS3Client.Full;
+
+namespace Example
+{
+    public class Example : ITabPlugin {
+        private MainBot bot;
+        private Ts3FullClient lib;
+        public void Initialize(MainBot mainBot)
+        {
+            bot = mainBot;
+            lib = bot.QueryConnection.GetLowLibrary<Ts3FullClient>();
+            lib.OnClientMoved += Lib_OnClientMoved;
+        }
+        private void Lib_OnClientMoved(object sender, System.Collections.Generic.IEnumerable<TS3Client.Messages.ClientMoved> e) {
+            foreach (var client in e)
+            {
+                lib.SendPrivateMessage("Hello, you just moved to another channel", client.ClientId);
+		try { lib.Send("clientpoke", new CommandParameter("clid", client.ClientId), new CommandParameter("msg", "Oh,\\sno\\swhat\\sare\\syou\\sdoing?"));
+		} catch (Exception ex) { Log.Write(Log.Level.Warning, string.Format("Exception thrown while trying to poke client #{0}: {1}", client.ClientId, ex.Message)); }
+	    }
+        }
+        public void Dispose() {
+            lib.OnClientMoved -= Lib_OnClientMoved;
+        }
+    }
+}
+```
 
 # Resource Factories
 [TODO]
