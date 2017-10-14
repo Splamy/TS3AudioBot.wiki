@@ -150,7 +150,7 @@ namespace Example
 }
 ```
 ### Low Level
-The more low-level functions and events are only available by using "mainBot.QueryConnection.GetLowLibrary<Ts3FullClient>();" Example: 
+The more low-level functions and events are only available by using `MainBot.QueryConnection.GetLowLibrary<Ts3FullClient>();` Example: 
 ```c#
 using System;
 using TS3AudioBot;
