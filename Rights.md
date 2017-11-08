@@ -62,6 +62,8 @@ Currently available matcher are
 - `channelgroupid`: matches a channel group id
 - `perm`: matches when user has a certain ts3 permission. This is an expression, so for e.g. you can write "i_client_talk_power>10" when the reqired right has to be higher than 10. Vaild comparators are `>`, `>=`, `<`, `<=`, `==`. Boolean permissions are written without comparator but can be negated with a preceding `!` (This matcher is currently not yet functional/implemented)
 - `visibility`: Matches when a user writes with a given visibility. Possible options are: `Private` = Direct message with the bot, `Channel` = Channel tab message, `Server` = Server tab message
+- `isapi`: `true` when the call is from the web-api, `false` otherwise.
+- `apitoken` matches a specific api token from a user. This only matches when the call is from the web-api.
 
 ## Nesting Rules
 You have seen that multiple matcher in the same rule work like OR, with nested rules you will now get AND-statements
