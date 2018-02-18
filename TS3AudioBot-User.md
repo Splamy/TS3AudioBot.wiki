@@ -4,9 +4,9 @@ We are just tracking :)
 
 If you are using our project feel free to add your project url here.
 
-# Hoster
+## Hoster
 - https://ts3bot.org
 - https://www.teamspeakmusic.com
 
-# Projects
+## Projects
 - https://dirdolo.de
