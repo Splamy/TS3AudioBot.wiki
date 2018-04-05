@@ -7,6 +7,7 @@ If you are using our project feel free to add your project url here.
 ## Hoster
 - https://ts3bot.org
 - https://www.teamspeakmusic.com
+- https://ts3-hosting.me/services/musicbot
 
 ## Projects
 - https://dirdolo.de
