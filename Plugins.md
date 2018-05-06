@@ -1,15 +1,15 @@
 # Getting started
 To get started create a folder like `Plugins` and set the `PluginManager::PluginPath` setting accordingly.
 
-## Avaiable Hooks
+## Available Hooks
 There are two different kinds of classes you can extend the bot with:
-- `ITabPlugin` The universal extention tool for commands and new functionality
+- `ITabPlugin` The universal extension tool for commands and new functionality
 - `IFactory` A provider to resolve links for the commands `!play` and `!playlist`
 
 ## Storing Plugins
 There are two ways to add your plugin to the bot.
 1. For quick and dirty testing you can simply add a `*.cs` file into the plugin folder and the bot will automatically compile it for you when requested.
-*Note* that the itegrated compiler only supports the C# language specification up to 4.0!
+*Note* that the integrated compiler only supports the C# language specification up to 4.0!
 2. The usual way is to place any .NET `*.dll` or `*.exe` (will be treated like a library) into the plugins folder.
 Note: If you want your new plugin to autoload, just create a new file `YourPluginName.Extension.status` and add a `1` as it's content.
 
@@ -144,19 +144,19 @@ The commandsystem will automatically serialize and deserialize all primitve type
 To get more information from a botcommand call you can add a `ExecutionInformation info` parameter to your function.
 This special command does not count towards the command parameter list and can always be obtained.
 This objects holds many useful information about the current call:
-- `TextMessage` the origninal complete textmessage that initiated this call
+- `TextMessage` the original complete textmessage that initiated this call
 - `InvokerData` all information which are known about the sender of this textmessage. *Note* that many properties are declared as nullable and many strings also might be null.
-- `Session` the session is a useful object to annotate certain informatin to a user
+- `Session` the session is a useful object to annotate certain information to a user
 - `SkipRightsChecks` use this to disable all further rights checks in this call. *Note* to use this with caution as this may be a dangerous security hole.
 - `Bot` the `MainBot` instance that received/initiated this command call. If you want to access related structures use this instance instead of the one given with `Initialize`.
 
 ### Output
 A function can return `void`, `string` or `JsonObject`.
 - `void` Nothing will be returned.
-- `string` A string or `null` for a `void` equivalent can be returned to the user or a calling parent funtion.
+- `string` A string or `null` for a `void` equivalent can be returned to the user or a calling parent function.
 - `JsonObject` This is the preferred variant for best compatibility with the chat and api. The commandsystem can decide whether the caller wants the readable string for the chat or a json-serialized object for the api.
   - `JsonEmpty` is the `void` equivalent.
-  - `JsonSingleValue` will generate `{ "Value" : "yourValue" }`, use preferedly for primitve types which have no structure.
+  - `JsonSingleValue` will generate `{ "Value" : "yourValue" }`, use preferably for primitive types which have no structure.
   - `JsonSingleObject` will generate `{ ... }`, use this if you want to serialize an entire object.
   - `JsonArray` can be used for an array of values or objects
   - `JsonError` should not be used. The commandsystem will generate this type for you when you throw a `CommandException`. 
@@ -227,7 +227,7 @@ namespace Example
     }
 }
 ```
-NOTE: Some event's of the low-level library return arrays because the teamspeak server queues them and sents multiple at once. Just use a foreach loop to work through each event.
+NOTE: Some event's of the low-level library return arrays because the teamspeak server queues them and sends multiple at once. Just use a foreach loop to work through each event.
 
 # Resource Factories
 [TODO]
@@ -241,4 +241,4 @@ NOTE: Some event's of the low-level library return arrays because the teamspeak 
 
 # Technical stuff
 Due to technical limitations each time you load/unload a plugin, a new assembly will be loaded into the application.
-This means should you notice a high memory uasage after a plugin developing session you will need to restart the bot to get to normal memory usage again.
+This means should you notice a high memory usage after a plugin developing session you will need to restart the bot to get to normal memory usage again.
