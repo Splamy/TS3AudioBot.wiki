@@ -27,7 +27,7 @@ There are different states a plugin can be in
 - `RDY` The file was loaded without error and can be enabled
 - `+ON` The plugin (or factory) was successfully enabled and is now integrated into the bot
 - `UNL` The plugin was manually disabled and will not be loaded
-- `ERR` Threr was an error loading the file (See in the console/log for detailed information)
+- `ERR` There was an error loading the file (See in the console/log for detailed information)
 
 Each id is unique and will be kept for a file even if the file gets changed or reloaded.
 When a file gets deleted or renamed the id will be freed (and a new one associated).
@@ -35,38 +35,79 @@ When a file gets deleted or renamed the id will be freed (and a new one associat
 You can load and unload your plugins with `!plugin load <plugin>` and `!plugin unload <plugin>`.
 Both can take for the `<plugin>` parameter either the currently assigned id or the complete file name.
 
+## Plugin types
+There are 3 types of plugins you can declare depending on what you want. It's fairly simple:
+- StaticPlugin: provides only commands. (This can access all modules, when called.)
+- CorePlugin: Creates a plugin instance for the core. (This can access all core modules but not single bots.)
+- BotPlugin: Creates a plugin instance for each bot. (This can access all core modules _and_ all modules of the bot the plugin is in.)
+
+If you don't know which one to choose, simple pick the `BotPlugin`. This is the most versatile and will allow you to do everything.  
+You can still switch later to the others if you see that you don't want to use all features and optimize the plugin a bit for resource usage.
+
 # Command Plugins
-To start with a simple plugin create an empty file and call it `MyPlugin.cs`  
-This is the mimimalistic base structure:
+To start with a simple plugin create an empty file and call it `MyPlugin.cs` and place it in the `Plugins` folder (this folder can be changed in the config).  
+
+Here are examples for the basic layout of the different plugin types.
+### StaticPlugin
 ```csharp
-using TS3AudioBot;
-using TS3AudioBot.CommandSystem;
 using TS3AudioBot.Plugins;
-
-namespace MyNamespace
+// ...
+[StaticPlugin]
+public static class MySimplePlugin
 {
-    public class MyPlugin : ITabPlugin
+    [Command("hello")]
+    // you can get modules injected by adding them to your function parameter
+    public static string CommandHello(PlayManager playManager, string name)
     {
-        MainBot mainBot;
-
-        public void Initialize(MainBot bot)
-	{
-	    mainBot = bot;
-        }
-
-        public void Dispose()
-        {
-
-        }
-
-        // Commands etc...
+        if (playManager.CurrentPlayData != null)
+            return "hello " + name + ". We are currently playing: " + playManager.CurrentPlayData.ResourceData.ResourceTitle;
+        else
+            return "hello " + name + ". We are currently not playing.";
     }
 }
 ```
 
-## Initialize
-The `Initialize` method gets called when your plugin gets stated (`!plugin load`). This is the only time when you get a `MainBot` reference to the bot instance that is loading your plugin.  
-In a command call you will get the `MainBot` instance that received the command. This will usually be the same instance but it _can_ differ.
+## BotPlugin and CorePlugin
+```csharp
+using TS3AudioBot.Plugins;
+// ...
+public class NowPlaying : IBotPlugin {
+    // your dependencies will be injected when declared as a property.
+    public PlayManager PlayManager { get; set; }
+    public TeamspeakControl QueryConnection { get; set; }
+
+    const string np = " [Now Playing]";
+    string lastName = null;
+
+    // the Initialize method will be called when all modules were successfully injected.
+    public void Initialize() {
+        PlayManager.AfterResourceStarted += Start;
+        PlayManager.AfterResourceStopped += Stop;
+    }
+    private void Start(object sender, EventArgs e) {
+        var self = QueryConnection.GetSelf();
+        if (!self.Ok) return;
+        lastName = self.Value.Name;
+        QueryConnection.ChangeName(lastName.EndsWith(np) ? lastName : lastName + np);
+    }
+    private void Stop(object sender, EventArgs e) {
+        if(lastName != null) QueryConnection.ChangeName(lastName);
+    }
+
+    // You can still add commands here like in the StaticPlugin which will get added into
+    // the command system.
+    // You should prefer static commands which get the modules via parameter to prevent
+    // strange behavior when called from other places.
+
+    public void Dispose() {
+        PlayManager.AfterResourceStarted -= Start;
+        PlayManager.AfterResourceStopped -= Stop; 
+    }
+}
+```
+
+### Initialize
+The `Initialize` method gets called when your plugin gets stated (`!plugin load`) and all properties have been initialized for you.
 
 ## Dispose
 When you allocate external resources, other `IDisposable` objects or make other changes to the bot, make sure to deallocate, dispose and undo all those changes in this method.
@@ -75,9 +116,11 @@ When you allocate external resources, other `IDisposable` objects or make other 
 To create a new command which can be called from the commandsystem with `!...`, simply create a method and add the `CommandAttribute` to it.  
 For example:
 ```csharp
-[Command("greet", "Does some cool things!")]
-public string CommandApiToken(string name, int number)
+[Command("greet")]
+public string CommandGreet(string name, int number, string optional = null)
 {
+    if (optional != null)
+        Console.WriteLine("User opted: " + optional);
     return "Hi " + name + ", you choose " + number;
 }
 ```
