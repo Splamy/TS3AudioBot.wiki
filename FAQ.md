@@ -1,5 +1,3 @@
-# FAQ
-
 ### Bot is Banned
 **Q**: I get this in my log: `connect_failed_banned: the command failed to execute: connection failed, you are banned`
 
