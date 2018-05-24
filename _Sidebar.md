@@ -1,4 +1,5 @@
 # [TS3AudioBot](Home)
+* [FAQ](FAQ)
 * [Playlists](Playlists)
 
 # [[CommandSystem]]
