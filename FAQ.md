@@ -1,0 +1,43 @@
+# FAQ
+
+### Bot is Banned
+**Q**: I get this in my log: `connect_failed_banned: the command failed to execute: connection failed, you are banned`
+
+**A**: You can choose which option fits you better:
+- Either set the `b_client_ignore_bans` permission flag for any group where the bot is in.
+- Or clear the `QueryConnection::identity` config entry to generate a new identity.  
+  **Warning**: if your bot is on a server where he got special permissions or was added in a special group, you will loose those.
+
+### API Missing Context IPlayerConnection
+**Q**: On request I get this result:
+```json
+{
+    "ErrorCode": 17,
+    "ErrorName": "MissingContext",
+    "ErrorMessage": "Command 'CommandPlay' missing execution context 'IPlayerConnection'"
+}
+```
+
+**A**: You need to switch to a bot before you can use a bot specific command.  
+For example: `http://localhost:8180/api/bot/use/0/(/play/music.mp3`  
+where 0 is the bot id.  
+you can list all bots with `!bot list`.
+
+### API Missing Context InvokerData
+**Q**: On request I get this result:
+```json
+{
+"ErrorCode": 17,
+"ErrorName": "MissingContext",
+"ErrorMessage": "Command 'CommandPlay' missing execution context 'InvokerData'"
+}
+```
+
+**A**: You need to authenticate the call. See [here in the wiki](https://github.com/Splamy/TS3AudioBot/wiki/WebAPI#authentication) for more information.
+
+### License
+**Q**: Is there any tl;dr on the license?
+
+**A**:
+This site gives you a quick overview what you can and must do: https://tldrlegal.com/license/open-software-licence-3.0  
+If you want a better explanation to a particular section of the license, the author of the license has created a site to explain the reasoning and ideas behind the legal text: https://rosenlaw.com/OSL3.0-explained.htm
