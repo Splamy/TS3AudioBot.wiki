@@ -2,7 +2,7 @@
 When diagnosing a problem a detailed log can be often helpful to pinpoint the exact cause.
 To get the full output navigate to the `NLog.config` file which is located in the same folder as the `TS3AudioBot.exe` you use to run the bot.
 Then overwrite content with the following template:
-```
+```xml
 <?xml version="1.0" encoding="utf-8" ?>
 <nlog xmlns="http://www.nlog-project.org/schemas/NLog.xsd"
       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
