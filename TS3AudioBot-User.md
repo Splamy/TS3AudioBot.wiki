@@ -6,8 +6,10 @@ If you are using our project feel free to add your project url here.
 
 ## Hoster
 - https://ts3bot.org (dead?)
-- https://www.teamspeakmusic.com
+- https://www.teamspeakmusic.com (dead?)
 - https://ts3-hosting.me/services/musicbot
+- https://radioon.de
+- https://radiomedia.host
 
 ## Projects
 - https://dirdolo.de (dead?)
