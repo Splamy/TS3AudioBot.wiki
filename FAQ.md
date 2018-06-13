@@ -39,3 +39,22 @@ you can list all bots with `!bot list`.
 **A**:
 This site gives you a quick overview what you can and must do: https://tldrlegal.com/license/open-software-licence-3.0  
 If you want a better explanation to a particular section of the license, the author of the license has created a site to explain the reasoning and ideas behind the legal text: https://rosenlaw.com/OSL3.0-explained.htm
+
+### Set the client to version X.X.X
+**Q**: How do I set the client version of the bot to (insert version here)?
+
+**A**:
+Go to this site and pick the version of your desire: https://github.com/ReSpeak/tsdeclarations/blob/master/Versions.csv  
+Go to your bot_XXX.toml config. (Where XXX is the bot template name you are connecting.)  
+Now set the triplet you chose:  
+```toml
+[connect]
+client_version = { build = "3.1.10 [Build: 1528537615]", platform = "Windows", sign = "+/BWvueikGg4YkO1v2uuZB5vtJJgUZ5bL8cRfxAstfnCVdro2ja+4a+8rGUzDx8/vvTZOUVD6U95hnWb638MCQ==" }
+```
+you can also write it the long table notation if you prefer. (The bot might still convert it if he wants to.)
+```toml
+[connect.client_version]
+build = "3.1.10 [Build: 1528537615]"
+platform = "Windows"
+sign = "+/BWvueikGg4YkO1v2uuZB5vtJJgUZ5bL8cRfxAstfnCVdro2ja+4a+8rGUzDx8/vvTZOUVD6U95hnWb638MCQ=="
+```
