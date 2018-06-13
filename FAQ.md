@@ -40,7 +40,7 @@ you can list all bots with `!bot list`.
 This site gives you a quick overview what you can and must do: https://tldrlegal.com/license/open-software-licence-3.0  
 If you want a better explanation to a particular section of the license, the author of the license has created a site to explain the reasoning and ideas behind the legal text: https://rosenlaw.com/OSL3.0-explained.htm
 
-### Set the client to version X.X.X
+### Set the client version
 **Q**: How do I set the client version of the bot to (insert version here)?
 
 **A**:
