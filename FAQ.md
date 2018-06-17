@@ -58,3 +58,10 @@ build = "3.1.10 [Build: 1528537615]"
 platform = "Windows"
 sign = "+/BWvueikGg4YkO1v2uuZB5vtJJgUZ5bL8cRfxAstfnCVdro2ja+4a+8rGUzDx8/vvTZOUVD6U95hnWb638MCQ=="
 ```
+
+### Bot is not playing music
+**Q**: I type `!play ./musicFile.mp3`, the image and description change, but I cannot hear anything.
+
+**A**: By default, the bot's AudioMode is `whisper`. If you want the bot to play the sound in the room it is in, you have these options:
+- Type command `!whisper off` every time after typing `!play` command. 
+- Change `AudioFramework::AudioMode` (in `configTS3AudioBot.cfg`) to `voice`
