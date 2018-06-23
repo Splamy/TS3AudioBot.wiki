@@ -127,7 +127,7 @@ Here's a bit more complex example:
 ```
 !if (!rng 1 10) == 6 (!kickme (!if (!rng 1 2) == 1 near far)) (!print "You're lucky")
 ```
-We start at the `!if` command, before the if command executes, we need to look at the parameter. The first parameter is `(!rng 1 10)` which itself has two static parameter and can be executed. Then the second and third parameter are static, `==` and `6`. Lets say we got a '6' from the `rng` so the 'true' branch will be executed. The next command therefore is `!kickme`. kickme can have an optional parameter so the first parameter has to be executed before we can continue in kickme. `!if` will now execute by the same scheme as the 'big if' and either return `near` or `far` which will then be passed to kickme.
+We start at the `!if` command, before the if command executes, we need to look at the parameter. The first parameter is `(!rng 1 10)` which itself has two static parameters and can be executed. Then the second and third parameter are static, `==` and `6`. Lets say we got a '6' from the `rng` so the 'true' branch will be executed. The next command therefore is `!kickme`. kickme can have an optional parameter so the first parameter has to be executed before we can continue in kickme. `!if` will now execute by the same scheme as the 'big if' and either return `near` or `far` which will then be passed to kickme.
 
 ## Parenthesis ommiting
 ```
