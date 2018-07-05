@@ -66,3 +66,29 @@ sign = "+/BWvueikGg4YkO1v2uuZB5vtJJgUZ5bL8cRfxAstfnCVdro2ja+4a+8rGUzDx8/vvTZOUVD
 - Give the bot group a high enough `i_client_whisper_power`.
 - Type command `!whisper off` every time after typing `!play` command. 
 - Change `audio.send_mode` in your `bot_<name>.toml` to `voice`
+
+### Missing rights
+**Q**: I'm getting `You can not execute "play". You are missing the "cmd.play" right.!` when I try to execute a command.
+
+**A**: The bot is very strict what each user can call. In this example we want to call `!play` but this applies for any other command too.  
+Create or modify a rule which matches to you. The simplest matcher is by `useruid` so we will use it in this example.  
+```toml
+[[rule]]
+# Add your uid to the matcher.
+# You can add multiple uids which this rule should match on.
+useruid = [ "VG90YWxseU5vdEZha2U=", "AnotherOnesUid" ]
+
+# The "+" permissions will be added when this rule matches.
+"+" = [
+    # This is a list of all permissions we want to grant.
+    "cmd.play",
+    "cmd.some.other.command",
+    "cmd.bot.commander.on",
+    # You can use wildcards to add an entire command group
+    "cmd.whisper.*",
+    # Or even root wildcards to add all permissions (be careful with this)
+    "*"
+]
+```
+There are a lot of more matcher, you can read about them in our wiki [here](https://github.com/Splamy/TS3AudioBot/wiki/Rights#matcher).
+Or take a look at the [rights documentations](https://github.com/Splamy/TS3AudioBot/wiki/Rights) in general.
