@@ -9,6 +9,7 @@ Some commands have restrictions, like they can only be used in a private chat, o
 * *help*: Shows all commands or detailed help about a specific command.
 * *history*: Shows recently played songs.
 * *if*:  - no description yet -
+* *disconnect*: - Stop bot instance
 * *kickme*: Guess what?
 * *link*: Gets a link to the origin of the current song.
 * *loop*: Gets or sets whether or not to loop the entire playlist.
