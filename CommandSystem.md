@@ -5,18 +5,18 @@ Some commands have restrictions, like they can only be used in a private chat, o
 
 * *add*: Adds a new song to the queue.
 * *clear*: Removes all songs from the current playlist.
-* *eval*: Executes a given command or string
+* *disconnect*: Stop the bot instance.
+* *eval*: Executes a given command or string.
 * *help*: Shows all commands or detailed help about a specific command.
 * *history*: Shows recently played songs.
 * *if*:  - no description yet -
-* *disconnect*: - Stop bot instance
 * *kickme*: Guess what?
 * *link*: Gets a link to the origin of the current song.
 * *loop*: Gets or sets whether or not to loop the entire playlist.
 * *next*: Plays the next song in the playlist.
 * *parse*: Displays the AST of the requested command.
 * *pause*: Well, pauses the song. Undo with !play
-* *play*: Automatically tries to decide whether the link is a special resource (like youtube) or a direct resource (like ./hello.mp3) and starts it
+* *play*: Automatically tries to decide whether the link is a special resource (like youtube) or a direct resource (like ./hello.mp3) and starts it.
 * *pm*: Requests a private session with the ServerBot so you can invoke private commands.
 * *previous*: Plays the previous song in the playlist.
 * *print*: Lets you format multiple parameter to one.
@@ -29,8 +29,8 @@ Some commands have restrictions, like they can only be used in a private chat, o
 * *song*: Tells you the name of the current song.
 * *stop*: Stops the current song.
 * *subscribe*: Lets you hear the music independent from the channel you are in.
-* *take*: Take a substring from a string
-* *test*: Only for debugging purposes
+* *take*: Take a substring from a string.
+* *test*: Only for debugging purposes.
 * *unsubscribe*: Only lets you hear the music in active channels again.
 * *volume*: Sets the volume level of the music.
 
