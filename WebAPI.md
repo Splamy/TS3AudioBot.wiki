@@ -51,7 +51,10 @@ To get started write in teamspeak with the identity you want to get API access `
 ```
 Base64EncodedPublicTs3Id=:ts3ab:RandomTokenABCDEFGHIJKLMONO
 ```
-The string is logically seperated into three parts by semicolons. The first part is your ts3 public unique Id (you can also look it up under Tools>Identities>Unique ID), this will be your `username`. The second part is the so called `realm`. And the third part is your `access token`. **Make sure to keep this part private**.
+The string is logically separated into three parts by colons:
+- The first part is your ts3 public unique Id (you can also look it up under Tools>Identities>Unique ID), this will be your **username**.
+- The second part is the so called **realm**.
+- And the third part is your **access token** (or sometimes just 'token'). **Make sure to keep this part private**.
 
 ## Basic Authentication
 Use BA **only** when you have HTTPS set up or work on safe localhost environment.
