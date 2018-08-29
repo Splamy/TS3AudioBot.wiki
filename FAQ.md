@@ -6,8 +6,8 @@
 - Or clear the `QueryConnection::identity` config entry to generate a new identity.  
   **Warning**: if your bot is on a server where he got special permissions or was added in a special group, you will loose those.
 
-### API Missing Context IPlayerConnection
-**Q**: On request I get this result:
+### API Missing Context
+**Q**: On request I get something like this result:
 ```json
 {
     "ErrorCode": 17,
@@ -16,10 +16,16 @@
 }
 ```
 
-**A**: You need to switch to a bot before you can use a bot specific command.  
+**A**: This message can have multiple causes.
+- The most common problem will be that you need to switch to a bot before you can use a bot specific command.  
 For example: `http://localhost:8180/api/bot/use/0/(/play/music.mp3`  
-where 0 is the bot id.  
-you can list all bots with `!bot list`.
+where `0` is the bot id.  
+You can list all bots with `!bot list`.
+
+- If the missing module is called `InvokerData` see the next FAQ entry.
+
+- It might also be that the module which you are trying to use is disabled.
+This is for e.g. possible with the `HistoryManager`
 
 ### API Missing Context InvokerData
 **Q**: On request I get this result:
