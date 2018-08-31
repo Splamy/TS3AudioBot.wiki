@@ -98,3 +98,8 @@ useruid = [ "VG90YWxseU5vdEZha2U=", "AnotherOnesUid" ]
 ```
 There are a lot of more matcher, you can read about them in our wiki [here](https://github.com/Splamy/TS3AudioBot/wiki/Rights#matcher).
 Or take a look at the [rights documentations](https://github.com/Splamy/TS3AudioBot/wiki/Rights) in general.
+
+### Text responses
+**Q**: Where do I find string xzy?
+
+**A**: All strings are in the [TS3AudioBot/Localization/strings.resx](https://github.com/Splamy/TS3AudioBot/blob/master/TS3AudioBot/Localization/strings.resx) file. You need to recompile the project for changes to take effect.
