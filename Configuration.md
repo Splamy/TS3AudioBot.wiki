@@ -9,11 +9,11 @@
 - Use `!bot disconnect` to disconnect a bot again.
 
 ## Autorun
-You can edit in the config which instances (templates) should be run at startup:
+You can edit in the `ts3audiobot.toml` config which instances (templates) should be run at startup:
 ```toml
 [bots]
 default = { run = true } # will be started
-mybot1 = { run = false } # won't  be started
+mybot1 = { run = false } # won't be started
 #<template name> = { run = true }
 ```
 
