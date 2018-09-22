@@ -1,4 +1,3 @@
-# Changelog
 A list of notable (breaking) changes.
 
 ### `cc2263dd4aa488e523d389cfc8e24eeb9b609f80` - 2018-09-16
