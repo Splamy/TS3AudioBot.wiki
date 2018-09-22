@@ -1,0 +1,13 @@
+# Changelog
+A list of notable (breaking) changes.
+
+### `cc2263dd4aa488e523d389cfc8e24eeb9b609f80` - 2018-09-16
+- The command `!link` was removed since `!song` already shows the song title and adds the link as a hyperref to it.  
+  To compensate this in the api the `!song` command now returns an object of `{ title:"...", source:"..."}`
+
+### `2ca7028a73e0ffd4f68be65e766b8f0a6caf9dfd` - 2018-09-15
+- Changed `!bot avatar` to `!bot avatar set <link>` and `!bot avatar delete`
+
+### `d45044984877fa07fa3675371349c52bda632560` - 2018-08-30
+- The command `!loop <on|off>` was removed and instead merged functionality into
+- `!repeat (off|one|all)` (this also means `!repeat (on|off)` also doesn't work anymore)
