@@ -6,3 +6,4 @@ Welcome to the TS3AudioBot wiki!
 * [Web API](https://github.com/Splamy/TS3AudioBot/wiki/WebAPI)
 * [Rights](https://github.com/Splamy/TS3AudioBot/wiki/Rights)
 * [FAQ](https://github.com/Splamy/TS3AudioBot/wiki/FAQ)
+* [Changelog](https://github.com/Splamy/TS3AudioBot/wiki/Changelog)
