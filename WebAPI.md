@@ -44,7 +44,7 @@ The (almost) entire command list from the bot is also available from the web api
 For more information about a particular command please refer to the [Full Command List](CommandSystem#existing-commands).
 
 # Authentication
-There are two ways to authenticate an API call. [Basic](https://en.wikipedia.org/wiki/Basic_access_authentication) (BA) and [Digest](https://en.wikipedia.org/wiki/Digest_access_authentication) (DA). While the BA is RFC conform, the DA has a slight modification.
+There are two ways to authenticate an API call. [Basic](https://en.wikipedia.org/wiki/Basic_access_authentication) (BA) and [Digest [DEPRECATED]](https://en.wikipedia.org/wiki/Digest_access_authentication) (DA). While the BA is RFC conform, the DA has a slight modification.
 
 ## Get a Token
 To get started write in teamspeak with the identity you want to get API access `!api token` to the bot. You will get something like that:
@@ -69,6 +69,10 @@ Authorization: Basic QmFzZTY0RW5jb2RlZFB1YmxpY1RzM0lkPTpSYW5kb21Ub2tlbkFCQ0RFRkd
 ```
 
 ## Digest Authentication
+**[DEPRECATED]**  
+This authentication method is deprecated and will soon be removed!  
+**[DEPRECATED]**  
+
 The DA is a somewhat safe alternative to HTTPS, it will prevent exposing the token but is still unencrypted and susceptible to some attacks (see wikipedia article).
 
 For each request you will need a nonce; you can get it with `!api nonce`. Alternatively you can send a request to any api url with only the username set in the DA `Authorization` header.
