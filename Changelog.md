@@ -1,5 +1,9 @@
 A list of notable (breaking) changes.
 
+### `512aa2ae364c3c5975aceacc50be3ab8616cbc61` - 2018-09-23
+- `!bot info` now has a `Status` field when called via api
+- The `"botname" = { run = true/false }` fumbeling has been removed from the `ts3audiobot.toml` file. Instead each bot config now has `run = true/false` field in the root section.
+
 ### `cc2263dd4aa488e523d389cfc8e24eeb9b609f80` - 2018-09-16
 - The command `!link` was removed since `!song` already shows the song title and adds the link as a hyperref to it.  
   To compensate this in the api the `!song` command now returns an object of `{ title:"...", source:"..."}`
