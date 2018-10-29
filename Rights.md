@@ -58,10 +58,13 @@ In this example this rule applies when a user is in the server group 42, 44 or h
 Currently available matcher are
 - `groupid`: matches a server group id
 - `useruid`: matches a users uid
-- `host`: matches when the requested bot is on the specified host address (At the moment useless since we have no multi instance support)
+- `host`: matches when the requested bot is connected to the specified host address. (Note that this compares the address in the *config*; *not* the final resolved ip.)
 - `channelgroupid`: matches a channel group id
-- `perm`: matches when user has a certain ts3 permission. This is an expression, so for e.g. you can write "i_client_talk_power>10" when the reqired right has to be higher than 10. Vaild comparators are `>`, `>=`, `<`, `<=`, `==`. Boolean permissions are written without comparator but can be negated with a preceding `!` (This matcher is currently not yet functional/implemented)
-- `visibility`: Matches when a user writes with a given visibility. Possible options are: `Private` = Direct message with the bot, `Channel` = Channel tab message, `Server` = Server tab message
+- `perm`: matches when user has a certain ts3 permission. This is an expression, so for e.g. you can write "i_client_talk_power>10" when the reqired right has to be higher than 10. Vaild comparators are `>`, `>=`, `<`, `<=`, `=`, `!=`. Boolean permissions can be compared with `true`/`false` or `1`/`0` as you like.
+- `visibility`: Matches when a user writes with a given visibility. Possible options are: 
+  - `Private` = Direct message with the bot
+  - `Channel` = Channel tab message
+  - `Server` = Server tab message
 - `isapi`: `true` when the call is from the web-api, `false` otherwise.
 - `apitoken` matches a specific api token from a user. This only matches when the call is from the web-api.
 - `bot` matches when the request goes to a Bot instance with the given template name.
@@ -165,3 +168,39 @@ All matcher, includes, "+", "-" have a short form for when you only have one val
 
 ## Reload the File
 When you made changes to the rights setup you can reload the configuration with `!rights reload`. No restart needed!
+
+# Examples
+*Note*: As everywhere in toml, indentation is completely optional and only added for clarification.
+
+## Example 1
+Lets say you want to give a certain user *all* permissions for two specific bot templates (instances)
+```toml
+# This rule matches when we use the bots with themplate name "default" or "mycoolbot1"
+[[rule]]
+bot = [ "default", "mycoolbot1" ]
+
+    # This childrule only gets reached when the parent matches.
+    [[rule.rule]]
+    # This rule self only matches when the requesting user has the given uid
+    clientuid = "uA0U7t4PBxdJ5TLnarsOHQh4/tY="
+    # give him everything!
+    "+" = "*"
+```
+
+## Example 2
+Lets say you want to give all users playing permissions which are in a special servergroup on your server
+```toml
+# This rule matches when we use any bot which is connected to 'splamy.de'
+[[rule]]
+host = "splamy.de"
+
+    [[rule.rule]]
+    # Match for all users in the server group '6'
+    groupid = 6
+    # we could also write:
+    # groupid = [ 6 ]
+    # That way you can add more groups like [ 6, 7, 10, 42, ... ]
+
+    # The permissions for !play and !add
+    "+" = [ "cmd.play", "cmd.add" ]
+```
