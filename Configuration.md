@@ -8,6 +8,9 @@
 - Use `!bot connect template <template name>` to connect a saved template again.
 - Use `!bot disconnect` to disconnect a bot again.
 
+- Use `!settings create <name>` create a empty bot template.
+- Use `!settings delete <name>` delete a bot template again.
+
 # Root and bot config
 
 ## Accessing
