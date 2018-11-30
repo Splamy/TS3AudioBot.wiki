@@ -1,5 +1,23 @@
 A list of notable (breaking) changes.
 
+### `4b371b95421f816f3142fe4e80d5dc86bad1f409` - 2018-11-25
+- Merged `!song position` into `!song`.
+- Added a `.paused` field in the `!song` response
+
+### `fe2520fa08670d161f676fc45eccf861716deb08` - 2018-11-22
+- Reworked playlist and queue
+- Added `!info` for a small current playlist and queue summary
+- Added `!queue` to show the current queue
+
+### `08e948f681a37de5a6644ba6739458b390d0ed95` - 2018-10-30
+- Added `!settings copy` to clone bot templates
+
+### `a78070df6a2d85814e1284d00d7cde6dd0e0da3f` - 2018-10-18
+- Added `!settings create` and `!settings delete` to create and delete bot templates
+
+### `bc04e961367bb29a752e55fc7b1d7549a4cdb1aa` - 2018-10-04
+- Moved `!quit` to `!system quit`
+
 ### `512aa2ae364c3c5975aceacc50be3ab8616cbc61` - 2018-09-23
 - `!bot info` now has a `Status` field when called via api
 - The `"botname" = { run = true/false }` fumbeling has been removed from the `ts3audiobot.toml` file. Instead each bot config now has `run = true/false` field in the root section.
