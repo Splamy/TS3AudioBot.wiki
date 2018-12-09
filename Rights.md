@@ -204,3 +204,17 @@ host = "splamy.de"
     # The permissions for !play and !add
     "+" = [ "cmd.play", "cmd.add" ]
 ```
+
+## Example 3
+Lets say you want to deny all users to use playing commands in private chat so no one can secretly tell the bot to stop.
+```toml
+[[rule]]
+    # This rule matches whenever the chat where the command was recieved is a private chat
+    visibility = "Private"
+    "-" = [
+        "cmd.play", "cmd.pause", "cmd.stop", "cmd.seek",
+        "cmd.volume",
+        "cmd.history.play", "cmd.history.last", "cmd.list.play",
+        "cmd.kickme", # We also don't want the user to kick himself while he is not in the same channel
+    ]
+```
