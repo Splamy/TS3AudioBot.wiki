@@ -182,7 +182,7 @@ bot = [ "default", "mycoolbot1" ]
     # This childrule only gets reached when the parent matches.
     [[rule.rule]]
     # This rule self only matches when the requesting user has the given uid
-    clientuid = "uA0U7t4PBxdJ5TLnarsOHQh4/tY="
+    useruid = "uA0U7t4PBxdJ5TLnarsOHQh4/tY="
     # give him everything!
     "+" = "*"
 ```
