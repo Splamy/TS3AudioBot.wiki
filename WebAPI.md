@@ -143,10 +143,10 @@ Change the bot name via php_curl:
     $ch = curl_init();
     $headers = array(
         'Content-Type:application/json',
-        'Authorization: Basic '. base64_encode("DEIN API TOKEN VON !api token")
+        'Authorization: Basic '. base64_encode("YOUR API TOKEN FROM !api token BUT WITHOUT :ts3ab")
     );
     curl_setopt($ch, CURLOPT_HTTPHEADER, $headers);
-    $name = urlencode("NEUER BOT NAME");
+    $name = urlencode("NEW BOT NAME");
     curl_setopt($ch, CURLOPT_URL, "http://localhost:8180/api/bot/use/$botid/(/bot/name/$name");
     curl_exec($ch);
     curl_setopt($ch, CURLOPT_URL, "http://localhost:8180/api/bot/use/$botid/(/settings/set/connect.name/$name");
