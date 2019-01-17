@@ -132,4 +132,24 @@ will return an array of all subcommands which return an json object.
 ## AST Parser
 To see how a command is parsed you can use `!parse` to get an abstract syntax tree (=AST).
 
-/// TODO EXAMPLE ///
+## Examples
+
+###PHP (Curl)
+
+Change the bot name via php_curl:
+```php
+<?php
+    $botid = "0";
+    $ch = curl_init();
+    $headers = array(
+        'Content-Type:application/json',
+        'Authorization: Basic '. base64_encode("DEIN API TOKEN VON !api token")
+    );
+    curl_setopt($ch, CURLOPT_HTTPHEADER, $headers);
+    $name = urlencode("NEUER BOT NAME");
+    curl_setopt($ch, CURLOPT_URL, "http://localhost:8180/api/bot/use/$botid/(/bot/name/$name");
+    curl_exec($ch);
+    curl_setopt($ch, CURLOPT_URL, "http://localhost:8180/api/bot/use/$botid/(/settings/set/connect.name/$name");
+    curl_close($ch)
+?>
+```
