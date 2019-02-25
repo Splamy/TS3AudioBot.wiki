@@ -12,6 +12,7 @@ If you are using our project feel free to add your project url here.
 - https://radiomedia.host
 - https://akizzed.de/akzdfm
 - https://www.srkhost.eu
+- https://smnbots.net/
 
 ## Projects
 - https://dirdolo.de (dead?)
