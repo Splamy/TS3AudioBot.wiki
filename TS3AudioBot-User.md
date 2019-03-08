@@ -8,9 +8,9 @@ If you are using our project feel free to add your project url here.
 - https://ts3-hosting.me/services/musicbot
 - https://radioon.de
 - https://radiomedia.host
-- https://akizzed.de/akzdfm
 - https://www.srkhost.eu
 - https://smnbots.net
 
 ## Projects
 - https://dirdolo.de (dead?)
+- https://akizzed.de/
