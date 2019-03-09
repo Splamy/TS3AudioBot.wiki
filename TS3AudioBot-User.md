@@ -12,5 +12,4 @@ If you are using our project feel free to add your project url here.
 - https://smnbots.net
 
 ## Projects
-- https://dirdolo.de (dead?)
 - https://akizzed.de/
