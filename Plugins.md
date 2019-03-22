@@ -1,20 +1,25 @@
 # Getting started
-To get started create a folder like `Plugins` and set the `PluginManager::PluginPath` setting accordingly.
+To get started create a folder like `Plugins` and set the path in your config accordingly.
+```toml
+[plugins]
+#The path to the plugins folder. Can be relative or absolute
+path = "Plugins"
+```
 
-## Available Hooks
+## Available Extension Options
 There are two different kinds of classes you can extend the bot with:
-- `ITabPlugin` The universal extension tool for commands and new functionality
-- `IFactory` A provider to resolve links for the commands `!play` and `!playlist`
+- `StaticPlugin`/`IBotPlugin`/`ICorePlugin` The extension tools for commands and new functionality
+- `IFactory` A provider to resolve links for the commands `!play` and `!list` (playlists)
+ (Resource-Factories are used to extract a playable link from, for example, a youtube link or twitch link, etc.)
 
 ## Storing Plugins
 There are two ways to add your plugin to the bot.
-1. For quick and dirty testing you can simply add a `*.cs` file into the plugin folder and the bot will automatically compile it for you when requested.
-*Note* that the integrated compiler only supports the C# language specification up to 4.0!
-2. The usual way is to place any .NET `*.dll` or `*.exe` (will be treated like a library) into the plugins folder.
-Note: If you want your new plugin to autoload, just create a new file `YourPluginName.Extension.status` and add a `1` as it's content.
+1. For quick testing or development you can simply add a `*.cs` file into the plugin folder and the bot will automatically compile it for you when requested.
+*Note* that that this method will use a lot more memory, especially when reloading multiple times!
+2. The usual way is to place the compiled .NET `*.dll` with all its dependencies into the plugins folder.
 
 ## Listing plugins
-To list all your plugins simply send `!plugin list` to the bot.
+To list all your plugins send `!plugin list` to the bot.
 ```
 #0|OFF|MyFile1.cs
 #1|RDY|Plugin: MyPlugin2
@@ -36,7 +41,7 @@ You can load and unload your plugins with `!plugin load <plugin>` and `!plugin u
 Both can take for the `<plugin>` parameter either the currently assigned id or the complete file name.
 
 ## Plugin types
-There are 3 types of plugins you can declare depending on what you want. It's fairly simple:
+There are 3 types of command-plugins you can declare depending on what you want:
 - StaticPlugin: provides only commands. (This can access all modules, when called.)
 - CorePlugin: Creates a plugin instance for the core. (This can access all core modules but not single bots.)
 - BotPlugin: Creates a plugin instance for each bot. (This can access all core modules _and_ all modules of the bot the plugin is in.)
@@ -49,9 +54,15 @@ To start with a simple plugin create an empty file and call it `MyPlugin.cs` and
 
 Here are examples for the basic layout of the different plugin types.
 ### StaticPlugin
+The `StaticPlugin` is annotated by the `[StaticPlugin]` attribute and should usually be declared as a `static class`. Also all command methods must be declared as `static`.  
+The `StaticPlugin` has no state and should not use one except when using structures already provided by the bot. If you need a state consider switching to a Bot- or CorePlugin.
+
 ```csharp
+using TS3AudioBot.Audio;
+using TS3AudioBot.CommandSystem;
 using TS3AudioBot.Plugins;
 // ...
+
 [StaticPlugin]
 public static class MySimplePlugin
 {
@@ -69,29 +80,35 @@ public static class MySimplePlugin
 
 ## BotPlugin and CorePlugin
 ```csharp
+using System;
+using TS3AudioBot;
+using TS3AudioBot.Audio;
+using TS3AudioBot.CommandSystem;
 using TS3AudioBot.Plugins;
-// ...
-public class NowPlaying : IBotPlugin {
-    // your dependencies will be injected when declared as a property.
-    public PlayManager PlayManager { get; set; }
-    public TeamspeakControl QueryConnection { get; set; }
 
-    const string np = " [Now Playing]";
+public class NowPlaying : IBotPlugin /* or ICorePlugin */ {
+    // Your dependencies will be injected when declared as a public property.
+    public PlayManager PlayManager { get; set; }
+    public Ts3Client Ts3Client { get; set; }
+
+    const string NowPlayingTag = " [Now Playing]";
     string lastName = null;
 
-    // the Initialize method will be called when all modules were successfully injected.
+    // The Initialize method will be called when all modules were successfully injected.
     public void Initialize() {
         PlayManager.AfterResourceStarted += Start;
         PlayManager.AfterResourceStopped += Stop;
     }
+
     private void Start(object sender, EventArgs e) {
-        var self = QueryConnection.GetSelf();
+        var self = Ts3Client.GetSelf();
         if (!self.Ok) return;
         lastName = self.Value.Name;
-        QueryConnection.ChangeName(lastName.EndsWith(np) ? lastName : lastName + np);
+        Ts3Client.ChangeName(lastName.EndsWith(NowPlayingTag) ? lastName : lastName + NowPlayingTag);
     }
+
     private void Stop(object sender, EventArgs e) {
-        if(lastName != null) QueryConnection.ChangeName(lastName);
+        if(lastName != null) Ts3Client.ChangeName(lastName);
     }
 
     // You can still add commands here like in the StaticPlugin which will get added into
@@ -100,8 +117,10 @@ public class NowPlaying : IBotPlugin {
     // strange behavior when called from other places.
 
     public void Dispose() {
+        // Don't forget to unregister everything you have subscribed to,
+        // otherwise your plugin will remain in a zombie state
         PlayManager.AfterResourceStarted -= Start;
-        PlayManager.AfterResourceStopped -= Stop; 
+        PlayManager.AfterResourceStopped -= Stop;
     }
 }
 ```
@@ -109,7 +128,7 @@ public class NowPlaying : IBotPlugin {
 ### Initialize
 The `Initialize` method gets called when your plugin gets stated (`!plugin load`) and all properties have been initialized for you.
 
-## Dispose
+### Dispose
 When you allocate external resources, other `IDisposable` objects or make other changes to the bot, make sure to deallocate, dispose and undo all those changes in this method.
 
 ## Commands
@@ -117,7 +136,7 @@ To create a new command which can be called from the commandsystem with `!...`, 
 For example:
 ```csharp
 [Command("greet")]
-public string CommandGreet(string name, int number, string optional = null)
+public static string CommandGreet(string name, int number, string optional = null)
 {
     if (optional != null)
         Console.WriteLine("User opted: " + optional);
@@ -127,28 +146,40 @@ public string CommandGreet(string name, int number, string optional = null)
 ### Attributes
 You can add the following attributes to a command (All attributes described here are in the `TS3AudioBot.CommandSystem` namespace):
 - `CommandAttribute` This attribute is required to mark a function as a bot command.
-  It has two parameter:
-  1. The first one specifies the command path which must be lower case letters and spaces only. This path must be unique together with the parameter types of the function.
-  1. The second parameter is optional and may provide a short help text to the user when called with `!help <your> <command>`
-- `UsageAttribute` Add this when a commands get more complicated and you want to give more detailed help to one or more specific use cases of your command.  
-  This command can be added multiple times for multiple examples.
-  It has two parameter:
-  1. The first one lists your parameter names
-  1. The second one should explain it.
-- `RequiredParametersAttribute` By default when calling a bot command the commandsystem will require a value for each parameter in your function (in the above example `string name` and `int number`, so the command must be called `!greet Tom 42`). When less values are given the command will not execute.
-This attribute allows you to specify the minimal amount of values this command needs. All parameter beyond the specified amount will be considered optional.
+  The first one specifies the command path which must be lower case letters and spaces only. This path must be unique together with the parameter types of the function.  
+  For example `"greet everyone"` can be called with `!greet everyone`
 
-### Input
-The commandsystem will automatically serialize and deserialize all primitve types (`bool`, `byte`, `string`, ...), their nullable variant (`bool?`, `byte?`, ...), and enums when passing values to your function.
+### Input parameters
 
-To get more information from a botcommand call you can add a `ExecutionInformation info` parameter to your function.
-This special command does not count towards the command parameter list and can always be obtained.
-This objects holds many useful information about the current call:
-- `TextMessage` the original complete textmessage that initiated this call
-- `InvokerData` all information which are known about the sender of this textmessage. *Note* that many properties are declared as nullable and many strings also might be null.
-- `Session` the session is a useful object to annotate certain information to a user
-- `SkipRightsChecks` use this to disable all further rights checks in this call. *Note* to use this with caution as this may be a dangerous security hole.
-- `Bot` the `MainBot` instance that received/initiated this command call. If you want to access related structures use this instance instead of the one given with `Initialize`.
+#### Basic Types
+The CommandSystem will automatically serialize and deserialize all primitve types (`bool`, `byte`, `string`, ...), their nullable variant (`bool?`, `byte?`, ...), and enums when passing values to your function.
+
+```csharp
+[Command("com")]
+/*..*/ Command(int num, string other, bool? optional = null)
+```
+
+#### Module Dependency Injection
+The CommandSystem will also inject all Module Types.
+Modules are the way the Ts3AudioBot structues its logic and functionality.  
+For example `Ts3Client`, `HistoryManager`, `PlayManager`,... are modules.  
+To get one injected declare it somewhere your parameter list (usually for readability at the beginning):
+```csharp
+[Command("com")]
+/*..*/ Command(HistoryManager hm, PlayManager plm, int num, PlaylistManager optionalPm = null)
+```
+You can still add normal parameters just as before.  
+You can also make a module optional by adding ` = null` as a default. Your command can then still be called even if the module is not present for any reason.
+
+#### Call Dependency Injection
+To get some meta information from a botcommand call you can request special types which are only present during a call.
+
+- `InvokerData`: TS3 data about the caller of this botcommand. *Note* that many properties might be null when they couldn't get retrieved by the bot.
+- `UserSession`: A temporal storage for each ts3 user which is interacting with the bot. (Cleared when user leaves the server)
+- `CallerInfo` Some metainformation about the current call, contains for e.g.:
+  - `TextMessage` the original complete textmessage that initiated this call
+  - `SkipRightsChecks` use this to disable all further rights checks in this call. *Note* to use this with caution as this may be a dangerous security hole.
+- `ExecutionInformation`: Raw access to the dependency injection of the current call.
 
 ### Output
 A function can return `void`, `string` or `JsonObject`.
@@ -159,75 +190,72 @@ A function can return `void`, `string` or `JsonObject`.
   - `JsonSingleValue` will generate `{ "Value" : "yourValue" }`, use preferably for primitive types which have no structure.
   - `JsonSingleObject` will generate `{ ... }`, use this if you want to serialize an entire object.
   - `JsonArray` can be used for an array of values or objects
-  - `JsonError` should not be used. The commandsystem will generate this type for you when you throw a `CommandException`. 
+  - `JsonError` should not be used. The commandsystem will generate this type for you when you throw a `CommandException`.
 
 ## Teamspeak Functions and Events
 
 ### High Level
-Some functions and events of TS3Client library already got wrapped for easy access and use.
-You can view them with your mainbot's `.QueryConnection` attribute. Example:
-```c#
-using System;
+Some functions and events of TS3Client library are wrapped for easy access and use.
+You can use them with the `Ts3Client` module. Example:
+```csharp
 using TS3AudioBot;
 using TS3AudioBot.Plugins;
-using TS3Client;
-using TS3Client.Commands;
-using TS3Client.Full;
+using TS3Client.Messages;
 
 namespace Example
 {
-    public class Example : ITabPlugin {
-        private MainBot bot;
-        public void Initialize(MainBot mainBot)
-        {
-            bot = mainBot;
-            bot.QueryConnection.OnClientConnect += QueryConnection_OnClientConnect;
+    public class Example : IBotPlugin {
+        public Ts3Client Ts3Client { get; set; }
+
+        public void Initialize() {
+            Ts3Client.OnClientConnect += QueryConnection_OnClientConnect;
         }
-        private void QueryConnection_OnClientConnect(object sender, TS3Client.Messages.ClientEnterView e) {
-            bot.QueryConnection.SendMessage("Hello, you just connected to this server", e.InvokerId);
+        private void QueryConnection_OnClientConnect(object sender, ClientEnterView e) {
+            Ts3Client.SendMessage("Hello, you just connected to this server", e.InvokerId);
         }
         public void Dispose() {
-            bot.QueryConnection.OnClientConnect -= QueryConnection_OnClientConnect;
+            Ts3Client.OnClientConnect -= QueryConnection_OnClientConnect;
         }
     }
 }
 ```
 ### Low Level
-The more low-level functions and events are only available by using `MainBot.QueryConnection.GetLowLibrary<Ts3FullClient>();` Example: 
-```c#
+More autogenerated functions and events, as well as the full Ts3Client library are available by using the `Ts3FullClient` module. Example:
+```csharp
 using System;
 using TS3AudioBot;
 using TS3AudioBot.Plugins;
 using TS3Client;
 using TS3Client.Commands;
 using TS3Client.Full;
+using TS3Client.Messages;
+using System.Collections.Generic;
 
 namespace Example
 {
-    public class Example : ITabPlugin {
-        private MainBot bot;
-        private Ts3FullClient lib;
-        public void Initialize(MainBot mainBot)
-        {
-            bot = mainBot;
-            lib = bot.QueryConnection.GetLowLibrary<Ts3FullClient>();
-            lib.OnClientMoved += Lib_OnClientMoved;
+    public class Example : IBotPlugin {
+        public Ts3FullClient FullClient { get; set; }
+
+        public void Initialize() {
+            FullClient.OnEachClientMoved += OnEachClientMoved;
         }
-        private void Lib_OnClientMoved(object sender, System.Collections.Generic.IEnumerable<TS3Client.Messages.ClientMoved> e) {
-            foreach (var client in e)
-            {
-                lib.SendPrivateMessage("Hello, you just moved to another channel", client.ClientId);
-		try { lib.Send("clientpoke", new CommandParameter("clid", client.ClientId), new CommandParameter("msg", "Oh,\\sno\\swhat\\sare\\syou\\sdoing?"));
-		} catch (Exception ex) { Log.Write(Log.Level.Warning, string.Format("Exception thrown while trying to poke client #{0}: {1}", client.ClientId, ex.Message)); }
-	    }
+        private void OnEachClientMoved(object sender, ClientMoved client) {
+            FullClient.SendPrivateMessage("Hello, you just moved to another channel", client.ClientId);
+
+            FullClient.SendCommand<ResponseVoid>(new Ts3Command("clientkick") {
+                { "reasonid", 4 },
+                { "clid", client.ClientId },
+                { "reasonmsg", "Oh, no what are you doing?" },
+            });
+            // This 'SendCommand' example call would be the same as with the already defined:
+            // FullClient.KickClientFromChannel(client.ClientId, "Oh, no what are you doing?");
         }
         public void Dispose() {
-            lib.OnClientMoved -= Lib_OnClientMoved;
+            FullClient.OnEachClientMoved -= OnEachClientMoved;
         }
     }
 }
 ```
-NOTE: Some event's of the low-level library return arrays because the teamspeak server queues them and sends multiple at once. Just use a foreach loop to work through each event.
 
 # Resource Factories
 [TODO]
@@ -241,4 +269,4 @@ NOTE: Some event's of the low-level library return arrays because the teamspeak 
 
 # Technical stuff
 Due to technical limitations each time you load/unload a plugin, a new assembly will be loaded into the application.
-This means should you notice a high memory usage after a plugin developing session you will need to restart the bot to get to normal memory usage again.
+This means should you notice a high memory usage after a plugin developing session with many reloads. You will need to restart the bot to get to normal memory usage again.
