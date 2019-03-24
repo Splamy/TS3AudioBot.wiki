@@ -61,7 +61,6 @@ The `StaticPlugin` has no state and should not use one except when using structu
 using TS3AudioBot.Audio;
 using TS3AudioBot.CommandSystem;
 using TS3AudioBot.Plugins;
-// ...
 
 [StaticPlugin]
 public static class MySimplePlugin
@@ -113,7 +112,7 @@ public class NowPlaying : IBotPlugin /* or ICorePlugin */ {
 
     // You can still add commands here like in the StaticPlugin which will get added into
     // the command system.
-    // You should prefer static commands which get the modules via parameter to prevent
+    // You should prefer static methods which get the modules via parameter to prevent
     // strange behavior when called from other places.
 
     public void Dispose() {
@@ -135,7 +134,7 @@ When you allocate external resources, other `IDisposable` objects or make other 
 To create a new command which can be called from the commandsystem with `!...`, simply create a method and add the `CommandAttribute` to it.  
 For example:
 ```csharp
-[Command("greet")]
+[Command("greet everyone")]
 public static string CommandGreet(string name, int number, string optional = null)
 {
     if (optional != null)
@@ -143,11 +142,9 @@ public static string CommandGreet(string name, int number, string optional = nul
     return "Hi " + name + ", you choose " + number;
 }
 ```
-### Attributes
-You can add the following attributes to a command (All attributes described here are in the `TS3AudioBot.CommandSystem` namespace):
-- `CommandAttribute` This attribute is required to mark a function as a bot command.
-  The first one specifies the command path which must be lower case letters and spaces only. This path must be unique together with the parameter types of the function.  
-  For example `"greet everyone"` can be called with `!greet everyone`
+The first `CommandAttribute` constructor parameter specifies the command path which must be lower case letters and spaces only.  
+In this example `"greet everyone"` will be `!greet everyone <name> <number> (optional)`.  
+This path together with all parameters must be unique.  
 
 ### Input parameters
 
@@ -173,7 +170,10 @@ You can also make a module optional by adding ` = null` as a default. Your comma
 
 #### Call Dependency Injection
 To get some meta information from a botcommand call you can request special types which are only present during a call.
-
+```csharp
+[Command("com")]
+/*..*/ Command(InvokerData invoker, UserSession session)
+```
 - `InvokerData`: TS3 data about the caller of this botcommand. *Note* that many properties might be null when they couldn't get retrieved by the bot.
 - `UserSession`: A temporal storage for each ts3 user which is interacting with the bot. (Cleared when user leaves the server)
 - `CallerInfo` Some metainformation about the current call, contains for e.g.:
@@ -191,6 +191,21 @@ A function can return `void`, `string` or `JsonObject`.
   - `JsonSingleObject` will generate `{ ... }`, use this if you want to serialize an entire object.
   - `JsonArray` can be used for an array of values or objects
   - `JsonError` should not be used. The commandsystem will generate this type for you when you throw a `CommandException`.
+
+### Aborting execution
+If you encounter a problem in your command or want to indicate an error result, throw a `CommandException`.
+This will exit from all botcommands stop the call execution. The user will get the error response in the chat or in the api with a 4XX status code.
+
+Example:
+```csharp
+throw new CommandException("Something went wrong", CommandExceptionReason.CommandError);
+// or if you want to pass through an exception
+try {
+    // some code that throws
+} catch (Exception ex) {
+    throw new CommandException("Something went wrong", ex, CommandExceptionReason.CommandError);
+}
+```
 
 ## Teamspeak Functions and Events
 
