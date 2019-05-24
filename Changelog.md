@@ -1,5 +1,15 @@
 A list of notable (breaking) changes.
 
+### `914a61994f72d718d719f85f525891ce47b1800c` - 2019-05-24
+- ! Updated required frameworks
+  - net46 -> net472
+  - dotnet core 2.0 -> dotnet core 2.2
+
+  This means you will need at least `mono 5.18` or `dotnet core 2.2` to run.  
+  Building manually will now build to `./Release/net472` and `./Release/netcoreapp2.2` instead of `./Release/net46` and `./Release/netcoreapp2.0` respectively.
+- The `rights.toml` has `ip == localhost` as a default matcher for admin privileges. This should prevent a lot of hassle when just trying to access it locally.  
+  If your server is behind a proxy, either make sure to make it transparent, or use `X-Real-IP` header, or remove this matcher.
+
 ### `4b371b95421f816f3142fe4e80d5dc86bad1f409` - 2018-11-25
 - Merged `!song position` into `!song`.
 - Added a `.paused` field in the `!song` response
