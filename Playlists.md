@@ -16,8 +16,4 @@ First, load a playlist using `!list load <name>`, then you can edit it using the
 * `!list save` Store the playlist on disk (you have to save a playlist before you can load it)
 * `!list item move <from> <to>` Move an item to another position e. g. `!list item move from 2 5`
 * `!list item delete <index>` Delete an item from the current playlist e. g. `!list item delete 1`
-
-TODO:
-- Explain special lists: .queue, .trash
-- ~~Add support for m3u playlists~~ (Added with https://github.com/Splamy/TS3AudioBot/commit/21d385740f2939375c5245b9e77ccda9470adde7 )
-- How to create new lists.
+* `!list repeat off/one/all` `off`: Does ont repeat. `one` Repeats a single element. `all` Repeats the entire playlist
