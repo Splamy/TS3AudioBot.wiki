@@ -16,4 +16,7 @@ First, load a playlist using `!list load <name>`, then you can edit it using the
 * `!list save` Store the playlist on disk (you have to save a playlist before you can load it)
 * `!list item move <from> <to>` Move an item to another position e. g. `!list item move from 2 5`
 * `!list item delete <index>` Delete an item from the current playlist e. g. `!list item delete 1`
-* `!list repeat off/one/all` `off`: Does ont repeat. `one` Repeats a single element. `all` Repeats the entire playlist
+* `!list repeat off/one/all`
+  - `off`: Does not repeat. The playback stops when the last song was played.
+  - `one` Repeats a single element.
+  - `all` Repeats the entire playlist.
