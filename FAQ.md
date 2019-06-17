@@ -6,6 +6,12 @@
 - Or clear the `QueryConnection::identity` config entry to generate a new identity.  
   **Warning**: if your bot is on a server where he got special permissions or was added in a special group, you will loose those.
 
+### Install translation
+**Q**: How to install translation?
+
+**A**: Go [here](https://splamy.de/TS3AudioBot), select right language pack and download. Go to root directory (location where you have TS3AudioBot files) and copy strings.dll there. In `ts3audiobot.toml` set proper language code (according to [ISO_639-1](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes)).
+
+
 ### API Missing Context
 **Q**: On request I get something like this result:
 ```json
