@@ -5,6 +5,7 @@
 - Either set the `b_client_ignore_bans` permission flag for any group where the bot is in.
 - Or clear the `QueryConnection::identity` config entry to generate a new identity.  
   **Warning**: if your bot is on a server where he got special permissions or was added in a special group, you will loose those.
+<hr>
 
 ### API Missing Context
 **Q**: On request I get something like this result:
@@ -26,6 +27,7 @@ You can list all bots with `!bot list`.
 
 - It might also be that the module which you are trying to use is disabled.
 This is for e.g. possible with the `HistoryManager`
+<hr>
 
 ### API Missing Context InvokerData
 **Q**: On request I get this result:
@@ -38,6 +40,7 @@ This is for e.g. possible with the `HistoryManager`
 ```
 
 **A**: You need to authenticate the call. See [here in the wiki](https://github.com/Splamy/TS3AudioBot/wiki/WebAPI#authentication) for more information.
+<hr>
 
 ### License
 **Q**: Is there any tl;dr on the license?
@@ -45,13 +48,14 @@ This is for e.g. possible with the `HistoryManager`
 **A**:
 This site gives you a quick overview what you can and must do: https://tldrlegal.com/license/open-software-licence-3.0  
 If you want a better explanation to a particular section of the license, the author of the license has created a site to explain the reasoning and ideas behind the legal text: https://rosenlaw.com/OSL3.0-explained.htm
+<hr>
 
 ### Set the client version
 **Q**: How do I set the client version of the bot to (insert version here)?
 
 **A**:
 Go to this site and pick the version of your desire: https://github.com/ReSpeak/tsdeclarations/blob/master/Versions.csv  
-Go to your bot_XXX.toml config. (Where XXX is the bot template name you are connecting.)  
+Go to your bots/\<name>/bot.toml config. (Where \<name> is the bot template name you are connecting.)  
 Now set the triplet you chose:  
 ```toml
 [connect]
@@ -64,6 +68,7 @@ build = "3.1.10 [Build: 1528537615]"
 platform = "Windows"
 sign = "+/BWvueikGg4YkO1v2uuZB5vtJJgUZ5bL8cRfxAstfnCVdro2ja+4a+8rGUzDx8/vvTZOUVD6U95hnWb638MCQ=="
 ```
+<hr>
 
 ### Bot is not playing music
 **Q**: I type `!play ./musicFile.mp3`, the image and description change, but I cannot hear anything.
@@ -72,6 +77,9 @@ sign = "+/BWvueikGg4YkO1v2uuZB5vtJJgUZ5bL8cRfxAstfnCVdro2ja+4a+8rGUzDx8/vvTZOUVD
 - Give the bot group a high enough `i_client_whisper_power`.
 - Type command `!whisper off` every time after typing `!play` command. 
 - Change `audio.send_mode` in your `bot_<name>.toml` to `voice`
+
+If the 'speaking' light is showing up, check that the volume is not 0 by settings it to a reasonable volume: `!volume 50`
+<hr>
 
 ### Missing rights
 **Q**: I'm getting `You can not execute "play". You are missing the "cmd.play" right.!` when I try to execute a command.
@@ -98,11 +106,34 @@ useruid = [ "VG90YWxseU5vdEZha2U=", "AnotherOnesUid" ]
 ```
 There are a lot of more matcher, you can read about them in our wiki [here](https://github.com/Splamy/TS3AudioBot/wiki/Rights#matcher).
 Or take a look at the [rights documentations](https://github.com/Splamy/TS3AudioBot/wiki/Rights) in general.
+<hr>
 
 ### Text responses
 **Q**: Where do I find string xzy?
 
 **A**: All strings are in the [TS3AudioBot/Localization/strings.resx](https://github.com/Splamy/TS3AudioBot/blob/master/TS3AudioBot/Localization/strings.resx) file. You need to recompile the project for changes to take effect.
+<hr>
+
+### Search and play YouTube songs
+**Q**: Is there a way to search for YouTube songs (`!yt`) or search and play by title (`!ytp`)?
+
+**A**: If you just want a `!yt` and `!ytp` command, simply add those two aliases:  
+`!alias add yt "!search from youtube (!param 0)"`  
+`!alias add ytp "!x (!search from youtube (!param 0)) (!select 0)"`  
+
+then you can use:  
+
+`!yt rammstein sonne` will display the found results  
+```
+Found the following songs. Use "!select <number>" to play.
+0: Rammstein - Sonne (Official Video)
+1: Rammstein - Sonne (lyrics) HD
+2: Rammstein - Sonne / PROSHOT(Download Festival 2016) HD [GER/ENG/RU/ES/FR]
+   ...
+```
+
+`!ytp rammstein sonne` will search and automatically play the first result.
+<hr>
 
 &nbsp;  
 &nbsp;  
