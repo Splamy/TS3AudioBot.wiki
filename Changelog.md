@@ -1,5 +1,17 @@
 A list of notable (breaking) changes.
 
+### `5fff90a87969ad54558da98997b9016ecc021cb9` - 2019-06-19
+The volume value is now scaled logarithmically to better reflect the 'perceived' volume.
+It's recommended to update the following config values for reasonable default and reset volumes.
+```toml
+[bot.audio]
+# values 70-100 are reasonable. 100 as the max value effectively disables this feature.
+max_user_volume = 80.0
+# 50 Is the middle, making it an good default volume with the new scaling.
+# Volume 50 in the new scale is equal to 10 in the old scale.
+volume = { default = 50.0, min = 25.0, max = 75.0 }
+```
+
 ### `914a61994f72d718d719f85f525891ce47b1800c` - 2019-05-24
 - ! Updated required frameworks
   - net46 -> net472
