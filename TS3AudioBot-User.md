@@ -7,7 +7,7 @@ If you are using our project feel free to add your project url here.
 ## Hoster
 - https://ts3-hosting.me/services/musicbot
 - https://radioon.de
-- https://radiomedia.host
+- https://radiobots.eu
 - https://www.srkhost.eu
 - https://smnbots.net
 - https://gosbot.de
