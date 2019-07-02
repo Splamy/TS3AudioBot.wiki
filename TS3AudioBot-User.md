@@ -8,7 +8,7 @@ If you are using our project feel free to add your project url here.
 - https://ts3-hosting.me/services/musicbot
 - https://radiobots.eu
 - https://www.srkhost.eu
-- https://smnbots.net
+- ~~https://smnbots.net~~
 - https://gosbot.de
 
 ## Projects
