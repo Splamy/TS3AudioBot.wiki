@@ -1,14 +1,25 @@
 # Calling API functions
-First make sure the `WebData::EnableApi` setting is set to `true` so that the websever runs.
+First make sure the webserver is running, and all settings are correctly set for you.
+```toml
+[web]
+# You can restrict via which hosts the api can be accessed with.
+# For example set it to `http://contoso.com` and your api will only accept calls form `http://contoso.com/api/...`
+# You can set it to "*" to keep this unrestricted
+hosts = ["*"]
+# The port for the web server.
+port = 58913
 
-To access the API via your domain, make sure it is listed in the `WebData::HostAddress` setting (this is a space seperated list).
+[web.api]
+# !! Make sure this value is set to true before starting the TS3AB
+enabled = true
+```
 
 ## API call syntax
 The API address is
 ```
 http://<address:port>/api/<command>/<param1>/<param2>
 ```
-where `<address:port>` is your server address and the configured port (default `8180`).
+where `<address:port>` is your server address and the configured port (default `58913`).
 
 ## Simple API call
 ```
@@ -44,22 +55,21 @@ The (almost) entire command list from the bot is also available from the web api
 For more information about a particular command please refer to the [Full Command List](CommandSystem#existing-commands).
 
 # Authentication
-There are two ways to authenticate an API call. [Basic](https://en.wikipedia.org/wiki/Basic_access_authentication) (BA) and [Digest [DEPRECATED]](https://en.wikipedia.org/wiki/Digest_access_authentication) (DA). While the BA is RFC conform, the DA has a slight modification.
+We currently use [Basic Authentication](https://en.wikipedia.org/wiki/Basic_access_authentication) to authenticate calls.
 
 ## Get a Token
 To get started write in teamspeak with the identity you want to get API access `!api token` to the bot. You will get something like that:
 ```
-Base64EncodedPublicTs3Id=:ts3ab:RandomTokenABCDEFGHIJKLMONO
+uA0U7t4PBxdJ5TLnarsOHQh4/tY=:RandomTokenABCDEFGHIJKLMONO
 ```
-The string is logically separated into three parts by colons:
+The string has two parts, separated by a colon:
 - The first part is your ts3 public unique Id (you can also look it up under Tools>Identities>Unique ID), this will be your **username**.
-- The second part is the so called **realm**.
-- And the third part is your **access token** (or sometimes just 'token'). **Make sure to keep this part private**.
+- The second part is your **access token** (or sometimes just called 'token'). **Make sure to keep this part private**.
 
 ## Basic Authentication
-Use BA **only** when you have HTTPS set up or work on safe localhost environment.
+It is highly recommended to reverse proxy the api behind an HTTPS connection with any service like nginx, apache, caddy, etc; or only work within localhost on the same server.
 
-To authenticate simply set the HTTP authorization header like that:
+To authenticate simply set the HTTP authorization header on each call like that:
 ```
 Authorization: Basic base64(<username>:<token>)
 ```
@@ -67,53 +77,6 @@ Example with `Base64EncodedPublicTs3Id=` as username and `RandomTokenABCDEFGHIJK
 ```
 Authorization: Basic QmFzZTY0RW5jb2RlZFB1YmxpY1RzM0lkPTpSYW5kb21Ub2tlbkFCQ0RFRkdISUpLTE1PTk8=
 ```
-
-## Digest Authentication
-**[DEPRECATED]**  
-This authentication method is deprecated and will soon be removed!  
-**[DEPRECATED]**  
-
-The DA is a somewhat safe alternative to HTTPS, it will prevent exposing the token but is still unencrypted and susceptible to some attacks (see wikipedia article).
-
-For each request you will need a nonce; you can get it with `!api nonce`. Alternatively you can send a request to any api url with only the username set in the DA `Authorization` header.
-```
-//Request-Header:
-Authorization: Digest username="<username>"
-
-//Answer-Header:
-WWW-Authenticate: Digest realm="ts3ab" nonce="<nonce>"
-```
-
-Then you can generate the response the following way:
-```
-HA1=MD5(username:realm:token)
-HA2=MD5(method:digestURI)
-response=MD5(HA1:nonce:HA2)
-```
-
-You might notice that the unhashed HA1 is exactly the string you get from `!api token`, also none of those parameters change per request so you can safely cache HA1.
-
-Now to HA2; `method` is the HTTP request method verb, so for the Bot always `GET`. `digestURI` is the part of the uri starting after the domain/address.
-
-Finally calculate the response with HA1, HA2 and the nonce you currently have. Send all together like that:
-```
-Authorization: Digest username="<username>", realm="<realm>", nonce="<nonce>", uri="<uri>", response="<response>"
-```
-
-Example with `Base64EncodedPublicTs3Id=` as username, `RandomTokenABCDEFGHIJKLMONO` as token and `abcdefghABCDEFGH123456` as nonce:
-```
-Authorization: Digest username="Base64EncodedPublicTs3Id=",
-                      realm="ts3ab",
-                      nonce="abcdefghABCDEFGH123456",
-                      uri="/api/song",
-                      response="be9e94e62d918c6053674d3b7d0e5404"
-
-// DO NOT SEND THESE VALUES, JUST FOR REFERENCE: //
-HA1 = 91f60aaa92a623a81ff8aaeef0247824
-HA2 = e5cd3eeb59f99878c812f96f44f3bc83
-```
-
-With each successfully authenticated request your current nonce will get invalidated and you'll get a new nonce in the response header `WWW-Authenticate`, same as when requesting a new nonce. Each user can have up to 100 simultaneus nonces.
 
 # Tips 'n Tricks
 ## Json Merge
