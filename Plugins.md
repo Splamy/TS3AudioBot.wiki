@@ -257,13 +257,13 @@ namespace Example
         private void OnEachClientMoved(object sender, ClientMoved client) {
             FullClient.SendPrivateMessage("Hello, you just moved to another channel", client.ClientId);
 
-            FullClient.SendCommand<ResponseVoid>(new Ts3Command("clientkick") {
+            FullClient.Send<ResponseVoid>(new Ts3Command("clientkick") {
                 { "reasonid", 4 },
                 { "clid", client.ClientId },
-                { "reasonmsg", "Oh, no what are you doing?" },
+                { "reasonmsg", "Oh no, what are you doing?" },
             });
-            // This 'SendCommand' example call would be the same as with the already defined:
-            // FullClient.KickClientFromChannel(client.ClientId, "Oh, no what are you doing?");
+            // This 'Send' example call would be the same as the already defined:
+            // FullClient.KickClientFromChannel(client.ClientId, "Oh no, what are you doing?");
         }
         public void Dispose() {
             FullClient.OnEachClientMoved -= OnEachClientMoved;
