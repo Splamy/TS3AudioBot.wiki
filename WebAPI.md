@@ -112,10 +112,10 @@ Change the bot name via php_curl:
         'Authorization: Basic '. base64_encode(token)
     );
     curl_setopt($ch, CURLOPT_HTTPHEADER, $headers);
-    $name = urlencode(newname);
-    curl_setopt($ch, CURLOPT_URL, "http://localhost:8180/api/bot/use/$botid/(/bot/name/$name");
+    $name = rawurlencode(newname);
+    // the api call for '!bot use $botid (!xecute (!bot name $name) (!settings set connect.name $name))'
+    curl_setopt($ch, CURLOPT_URL, "http://localhost:8180/api/bot/use/$botid/(/xecute/(/bot/name/$name)/(/settings/set/connect.name/$name))";
     curl_exec($ch);
-    curl_setopt($ch, CURLOPT_URL, "http://localhost:8180/api/bot/use/$botid/(/settings/set/connect.name/$name");
-    curl_close($ch)
+    curl_close($ch);
 ?>
 ```
