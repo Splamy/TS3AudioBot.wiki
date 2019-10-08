@@ -117,9 +117,10 @@ Or take a look at the [rights documentations](https://github.com/Splamy/TS3Audio
 ### Search and play YouTube songs
 **Q**: Is there a way to search for YouTube songs (`!yt`) or search and play by title (`!ytp`)?
 
-**A**: If you just want a `!yt` and `!ytp` command, simply add those two aliases:  
+**A**: If you just want a `!yt` and `!ytp`/`!yta` command, simply add those two aliases:  
 `!alias add yt "!search from youtube (!param 0)"`  
-`!alias add ytp "!x (!search from youtube (!param 0)) (!select 0)"`  
+`!alias add ytp "!x (!search from youtube (!param 0)) (!search play 0)"`  
+`!alias add yta "!x (!search from youtube (!param 0)) (!search add 0)"`  
 
 then you can use:  
 
@@ -132,7 +133,8 @@ Found the following songs. Use "!select <number>" to play.
    ...
 ```
 
-`!ytp rammstein sonne` will search and automatically play the first result.
+`!ytp rammstein sonne` will search and play the first result.
+`!yta rammstein sonne` will search and queue the first result.
 <hr>
 
 &nbsp;  
