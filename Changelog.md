@@ -1,5 +1,19 @@
 A list of notable (breaking) changes.
 
+### `f88757442e1674cab9bfe7a6fd2d943daa7c1324` - 2019-10-06
+- `!song` json response fields are now capitalized to be more consistent with the rest
+- `!queue` has been removed. All information of it were covered in `!info`
+- `select <num>` has been removed.
+  Check out the faq for [an up to date example](https://github.com/Splamy/TS3AudioBot/wiki/FAQ#search-and-play-youtube-songs)  
+The new replacing commands are:
+   - `!search play <num>`
+   - `!search add <num>`
+
+### `5974c1aa1c943d5a74a847a521c020967efc14b3` - 2019-09-06
+- `!list get <url>` has been moved to -> `!list import <listId> <url>`
+- `!list load/save` have been removed. All lists are now persistent and have to be specified with the `<listId>`
+- All `!list *` commands take a <listId> as the first parameter to specify which playlist to interact with.
+
 ### `5fff90a87969ad54558da98997b9016ecc021cb9` - 2019-06-19
 The volume value is now scaled logarithmically to better reflect the 'perceived' volume.
 It's recommended to update the following config values for reasonable default and reset volumes.
