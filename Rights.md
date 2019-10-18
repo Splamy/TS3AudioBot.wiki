@@ -77,13 +77,13 @@ You have seen that multiple matcher in the same rule work like OR, with nested r
 [[rule]]
     # stuff for first level rule...
     groupid = [ 42, 44 ]
-    "+"= ["A", "B"]
+    "+" = ["A", "B"]
 
     # second level rule
     [[rule.rule]]
         useruid = [ "VG90YWxseU5vdEZha2U=" ]
-        "+"= ["C"]
-        "-"= ["B"]
+        "+" = ["C"]
+        "-" = ["B"]
 ```
 
 Ok, there a multiple things happening here.
