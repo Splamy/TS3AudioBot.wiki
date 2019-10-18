@@ -24,7 +24,7 @@ A rule can add and revoke permissions like that:
 ```toml
 [[rule]]
     # permissions added to the "+" attribute are granted
-    "+"= ["A", "B"]
+    "+" = ["A", "B"]
 
     # permissions added to the "-" attribute are revoked when merged with other rules
     "-" = [ "C" ]
