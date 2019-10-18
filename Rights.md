@@ -49,7 +49,7 @@ Matcher can be declared like `"+"` and `"-"` anywhere in a rule, but preferably 
     groupid = [ 42, 44 ]
     useruid = [ "VG90YWxseU5vdEZha2U=" ]
 
-    "+"= ["A", "B"]
+    "+" = ["A", "B"]
 ```
 
 All matcher within one rule work like a big OR-Statement. A user can also meet multiple matcher (so it's not exlusive).  
