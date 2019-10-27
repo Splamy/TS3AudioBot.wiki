@@ -142,6 +142,7 @@ Found the following songs. Use "!select <number>" to play.
 
 **A**: `HTTP Error 429: Too Many Requests` means you are hitting the rate limiting of YouTube.  
 There is nothing we can do about this.  
+Try waiting a few hours before starting the next request.
 [youtube-dl also has an FAQ Entry for this](https://github.com/ytdl-org/youtube-dl#http-error-429-too-many-requests-or-402-payment-required)
 
 &nbsp;  
