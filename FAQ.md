@@ -137,6 +137,13 @@ Found the following songs. Use "!select <number>" to play.
 `!yta rammstein sonne` will search and queue the first result.
 <hr>
 
+### 429 Too Many Requests
+**Q**: I'm getting something like `HTTP Error 429: Too Many Requests`
+
+**A**: `HTTP Error 429: Too Many Requests` means you are hitting the rate limiting of YouTube.  
+There is nothing we can do about this.  
+[youtube-dl also has an FAQ Entry for this](https://github.com/ytdl-org/youtube-dl#http-error-429-too-many-requests-or-402-payment-required)
+
 &nbsp;  
 &nbsp;  
 &nbsp;  
