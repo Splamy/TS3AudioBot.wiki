@@ -1,22 +1,27 @@
 # Managing Playlists
-All playlist related commands start with `!list`, if you need help for a command, you can just execute `!help list` or `!help list add`, ...  
-The saved playlists are stored in a folder, which can be configured with `PlaylistManager::PlaylistPath` in the config file.
+All playlist related commands start with `!list`, if you need help for a command, you can just execute `!help command list` or `!help command list add`, ...  
+All playlists are persistently stored per bot. They are accessed with the `<listId>` for each action/modification. The `<listId>` can be any alphanumeric string.
 
-* `!list get <link>` Add a playlist from a folder, YouTube or other platforms
-* `!list list` List all existing playlists
-* `!list delete <name>` Delete the playlist with the specified name
-* `!list clear` Clear your private playlist
+## Working with a playlists
 
-## Work with a playlist
-First, load a playlist using `!list load <name>`, then you can edit it using the following commands:
-* `!list add <id/link>` Add a song from a history id or a link
-* `!list show` Show the songs in the current playlist
-* `!list play` Play the current playlist
-* `!list name <name>` Give the current playlist another name
-* `!list save` Store the playlist on disk (you have to save a playlist before you can load it)
-* `!list item move <from> <to>` Move an item to another position e. g. `!list item move from 2 5`
-* `!list item delete <index>` Delete an item from the current playlist e. g. `!list item delete 1`
-* `!list repeat off/one/all`
+### Modifying items
+* `!list add <listId> <url>` Adds a song to the playlist.
+* `!list insert <listId> <index> <url>` Inserts a song to the playlist at the given index.
+* `!list item move <listId> <from> <to>` Move an item to another position e.g. `!list item move from 2 5`
+* `!list item delete <listId> <index>` Delete an item from the playlist e.g. `!list item delete 1`
+
+### Managing playlists
+* `!list create <listId>` Creates a new empty playlist.
+* `!list delete <listId>` Deletes a playlist.
+* `!list import <listId> <url>` Imports a playlist from a local folder, YouTube or other supported platforms.
+* `!list show <listId> (<startOffset>) (<count>)` Show the songs in the current playlist.
+* `!list name <listId> <name>` Changes the title of the playlist.
+* `!list list (<filter>)` Lists (or filters for) all saved playlists. Search can contain wildcards (`*`)
+
+### Actions
+* `!list play <listId>` Replaces the current playback with this playlist and starts it.
+* `!list queue <listId>` Appends the playlist to playback and starts it.
+* `!repeat off/one/all`
   - `off`: Does not repeat. The playback stops when the last song was played.
   - `one` Repeats a single element.
   - `all` Repeats the entire playlist.
