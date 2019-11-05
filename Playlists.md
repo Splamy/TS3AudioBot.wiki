@@ -7,8 +7,8 @@ All playlists are persistently stored per bot. They are accessed with the `<list
 ### Modifying items
 * `!list add <listId> <url>` Adds a song to the playlist.
 * `!list insert <listId> <index> <url>` Inserts a song to the playlist at the given index.
-* `!list item move <listId> <from> <to>` Move an item to another position e.g. `!list item move from 2 5`
-* `!list item delete <listId> <index>` Delete an item from the playlist e.g. `!list item delete 1`
+* `!list item move <listId> <from> <to>` Move an item to another position.
+* `!list item delete <listId> <index>` Delete an item from the playlist.
 
 ### Managing playlists
 * `!list create <listId>` Creates a new empty playlist.
