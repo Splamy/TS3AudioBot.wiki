@@ -52,7 +52,8 @@ http://localhost:8180/api/history/play/(/rng/0/100)
 # Available API functions
 The (almost) entire command list from the bot is also available from the web api.
 
-For more information about a particular command please refer to the [Full Command List](CommandSystem#existing-commands).
+For more information about a particular command please refer to the in your TSAudioBot integrated live api generator at `http://localhost:58913/openapi/index.html`.  
+If you don't have a TSAudioBot running you can also go to [our openapi geneartor](https://tab.splamy.de/openapi/index.html).
 
 # Authentication
 We currently use [Basic Authentication](https://en.wikipedia.org/wiki/Basic_access_authentication) to authenticate calls.
