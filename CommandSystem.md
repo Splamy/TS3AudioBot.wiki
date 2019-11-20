@@ -1,8 +1,11 @@
-The bot is fully operable via chat and the http web api ([see here](https://github.com/Splamy/TS3AudioBot/wiki/WebAPI)).  
+The bot is fully operable via chat and the http [web api](https://github.com/Splamy/TS3AudioBot/wiki/WebAPI).  
+You can get a basic overview with `!help` or in the TSAudioBot integrated live api generator at `http://localhost:58913/openapi/index.html`  
+If you don't have a TSAudioBot running you can also go to [our openapi geneartor](https://tab.splamy.de/openapi/index.html).
 
-All commands are invoked like `!command`.  
 
 # Basic commands
+All commands are invoked like `!command`.
+
 ## Command Syntax
 Every command is build up by the following scheme  
 ```cs
@@ -14,7 +17,7 @@ Whenever you feel lost or don't know how a command works you can send
 ```swift
 !help command <commandname>
 ```
-to get more information
+to get more information about a certain command
 
 ## Subcommands
 Sone commands have so called 'subcommands', for example
