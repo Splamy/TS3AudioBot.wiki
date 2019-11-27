@@ -145,6 +145,14 @@ There is nothing we can do about this.
 Try waiting a few hours before starting the next request.
 [youtube-dl also has an FAQ Entry for this](https://github.com/ytdl-org/youtube-dl#http-error-429-too-many-requests-or-402-payment-required)
 
+### Streams stop
+**Q**: Radiostreams randomly stop or are interrupted.
+
+**A**: Radiostreams alyways may have hiccups or the stream might reset.
+You can mitigate this in multiple ways:
+- Set `!repeat one`: This will simply try to restart the stream multiple times when it stops.
+- Create a playlist and put one (or more fallback streams) in it. Then start it with `!list play <name>` and set `!repeat all`
+
 &nbsp;  
 &nbsp;  
 &nbsp;  
