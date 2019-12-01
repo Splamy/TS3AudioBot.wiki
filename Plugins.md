@@ -8,7 +8,7 @@ path = "Plugins"
 
 ## Available Extension Options
 There are two different kinds of classes you can extend the bot with:
-- `StaticPlugin`/`IBotPlugin`/`ICorePlugin` The extension tools for commands and new functionality
+- `IBotPlugin`/`ICorePlugin` The extension tools for commands and new functionality
 - `IFactory` A provider to resolve links for the commands `!play` and `!list` (playlists)
  (Resource-Factories are used to extract a playable link from, for example, a youtube link or twitch link, etc.)
 
@@ -41,43 +41,18 @@ You can load and unload your plugins with `!plugin load <plugin>` and `!plugin u
 Both can take for the `<plugin>` parameter either the currently assigned id or the complete file name.
 
 ## Plugin types
-There are 3 types of command-plugins you can declare depending on what you want:
-- StaticPlugin: provides only commands. (This can access all modules, when called.)
+There are 2 types of command-plugins you can declare depending on what you want:
 - CorePlugin: Creates a plugin instance for the core. (This can access all core modules but not single bots.)
 - BotPlugin: Creates a plugin instance for each bot. (This can access all core modules _and_ all modules of the bot the plugin is in.)
 
-If you don't know which one to choose, simple pick the `BotPlugin`. This is the most versatile and will allow you to do everything.  
+If you don't know which one to choose, simply pick the `BotPlugin`. This is the most versatile and will allow you to do everything.  
 You can still switch later to the others if you see that you don't want to use all features and optimize the plugin a bit for resource usage.
 
 # Command Plugins
 To start with a simple plugin create an empty file and call it `MyPlugin.cs` and place it in the `Plugins` folder (this folder can be changed in the config).  
 
-Here are examples for the basic layout of the different plugin types.
-### StaticPlugin
-The `StaticPlugin` is annotated by the `[StaticPlugin]` attribute and should usually be declared as a `static class`. Also all command methods must be declared as `static`.  
-The `StaticPlugin` has no state and should not use one except when using structures already provided by the bot. If you need a state consider switching to a Bot- or CorePlugin.
+Here is a basic overview of the Plugin lifecycle and usage.
 
-```csharp
-using TS3AudioBot.Audio;
-using TS3AudioBot.CommandSystem;
-using TS3AudioBot.Plugins;
-
-[StaticPlugin]
-public static class MySimplePlugin
-{
-    [Command("hello")]
-    // you can get modules injected by adding them to your function parameter
-    public static string CommandHello(PlayManager playManager, string name)
-    {
-        if (playManager.CurrentPlayData != null)
-            return "hello " + name + ". We are currently playing: " + playManager.CurrentPlayData.ResourceData.ResourceTitle;
-        else
-            return "hello " + name + ". We are currently not playing.";
-    }
-}
-```
-
-## BotPlugin and CorePlugin
 ```csharp
 using System;
 using TS3AudioBot;
@@ -86,40 +61,51 @@ using TS3AudioBot.CommandSystem;
 using TS3AudioBot.Plugins;
 
 public class NowPlaying : IBotPlugin /* or ICorePlugin */ {
-    // Your dependencies will be injected when declared as a public property.
-    public PlayManager PlayManager { get; set; }
-    public Ts3Client Ts3Client { get; set; }
+    private PlayManager playManager;
+    private Ts3Client ts3Client;
+
+    // Your dependencies will be injected into the constructor of your class.
+    public NowPlaying(PlayManager playManager, Ts3Client ts3Client) {
+        this.playManager = playManager;
+        this.ts3Client = ts3Client;
+    }
 
     const string NowPlayingTag = " [Now Playing]";
     string lastName = null;
 
     // The Initialize method will be called when all modules were successfully injected.
     public void Initialize() {
-        PlayManager.AfterResourceStarted += Start;
-        PlayManager.AfterResourceStopped += Stop;
+        playManager.AfterResourceStarted += Start;
+        playManager.AfterResourceStopped += Stop;
     }
 
     private void Start(object sender, EventArgs e) {
         var self = Ts3Client.GetSelf();
         if (!self.Ok) return;
         lastName = self.Value.Name;
-        Ts3Client.ChangeName(lastName.EndsWith(NowPlayingTag) ? lastName : lastName + NowPlayingTag);
+        ts3Client.ChangeName(lastName.EndsWith(NowPlayingTag) ? lastName : lastName + NowPlayingTag);
     }
 
     private void Stop(object sender, EventArgs e) {
-        if(lastName != null) Ts3Client.ChangeName(lastName);
+        if(lastName != null) ts3Client.ChangeName(lastName);
     }
 
-    // You can still add commands here like in the StaticPlugin which will get added into
-    // the command system.
-    // You should prefer static methods which get the modules via parameter to prevent
-    // strange behavior when called from other places.
+    // You should prefer static methods which get the modules injected via parameter unless
+    // you actually need objects from your plugin in your method.
+    [Command("hello")]
+    public static string CommandHello(PlayManager playManager, string name)
+    {
+        if (playManager.CurrentPlayData != null)
+            return "hello " + name + ". We are currently playing: " + playManager.CurrentPlayData.ResourceData.ResourceTitle;
+        else
+            return "hello " + name + ". We are currently not playing.";
+    }
 
     public void Dispose() {
         // Don't forget to unregister everything you have subscribed to,
         // otherwise your plugin will remain in a zombie state
-        PlayManager.AfterResourceStarted -= Start;
-        PlayManager.AfterResourceStopped -= Stop;
+        playManager.AfterResourceStarted -= Start;
+        playManager.AfterResourceStopped -= Stop;
     }
 }
 ```
