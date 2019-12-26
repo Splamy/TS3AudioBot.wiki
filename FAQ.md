@@ -156,8 +156,8 @@ You can mitigate this in multiple ways:
 ### GitVersionTask
 **Q**: I'm getting errors in my build with `GetAssemblyVersion` or `GitVersionTask`.
 
-**A**: We are using a tool to generate version ids for the TSAB.
-To build the project you can follow any of these steps to fix the build.
+**A**: We are using a tool to generate version ids for the TSAB.  
+To build the project you can follow **any of these** steps to fix the build.
 - Download the project with `git clone https://github.com/Splamy/TS3AudioBot` instead of the normal 'Zip-Download'
 - Remove the `GitVersionTask` NuGet package from the Ts3AudioBot project ([How to in VS](https://docs.microsoft.com/en-us/nuget/tools/package-manager-ui#uninstalling-a-package))
 - Remove [these lines](https://github.com/Splamy/TS3AudioBot/blob/eed3b683118207168f421048bb30b67d39f0f221/TS3AudioBot/TS3AudioBot.csproj#L37-L40) from the `TS3AudioBot/TS3AudioBot.csproj` file. This is the same as the previous option but without UI or VS.
