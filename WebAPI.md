@@ -120,3 +120,26 @@ Change the bot name via php_curl:
     curl_close($ch);
 ?>
 ```
+
+## Configuring your proxy
+If you routed the TSAB webserver behind a reverse proxy and you want to use ip matcher  
+make sure to forward the remote ip address in the `X-Real-IP` header.  
+Examples for some proxies:
+### nginx
+To forward the header here use `proxy_set_header X-Real-IP $remote_addr;`.
+```nginx
+location / {
+    proxy_set_header   X-Real-IP $remote_addr;
+    proxy_pass         http://127.0.0.1:58913/;
+}
+```
+
+### caddy
+To forward the header here use `transparent`.
+```
+my.domain.com {
+    proxy / http://127.0.0.1:58913 {
+        transparent
+    }
+}
+```
