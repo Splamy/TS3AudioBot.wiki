@@ -28,8 +28,8 @@ Then overwrite content with the following template:
 		<logger name="TS3AudioBot.*" minlevel="Debug" writeTo="logfile" />
 		<logger name="TS3AudioBot.*" minlevel="Debug" writeTo="console" />
 		<!-- TS3Client related logs -->
-		<logger name="TS3Client.*" minlevel="Debug" writeTo="logfile" />
-		<logger name="TS3Client.*" minlevel="Debug" writeTo="console" />
+		<logger name="TSLib.*" minlevel="Debug" writeTo="logfile" />
+		<logger name="TSLib.*" minlevel="Debug" writeTo="console" />
 	</rules>
 </nlog>
 ```
