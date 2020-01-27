@@ -1,5 +1,3 @@
--- This site is incomplete --
-
 # Basics
 
 ## Creating templates
@@ -48,6 +46,8 @@ language = "de"
 
 # Note that if we don't specify connect.name the bot will use the default from
 # the root config which is "MusicBot"
+# [connect]
+# name = "Special Bot"
 
 [events]
 # This overwrites the events.onconnect from the root config.
