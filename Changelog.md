@@ -1,5 +1,8 @@
 A list of notable (breaking) changes.
 
+### `eba64d4c040a88a4502e47a03d62fadbac54b70f` - 2019-11-18
+- The `TS3Client` folder and namespace has been moved to `TSLib`. This should affect plugins which reference the ts client library directly.
+
 ### `f88757442e1674cab9bfe7a6fd2d943daa7c1324` - 2019-10-06
 - `!song` json response fields are now capitalized to be more consistent with the rest
 - `!queue` has been removed. All information of it were covered in `!info`
