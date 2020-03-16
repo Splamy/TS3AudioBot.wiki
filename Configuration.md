@@ -55,3 +55,25 @@ onconnect = "!pm channel 'My custom greeting'"
 ```
 
 Note that in the `bot.toml` that the `bot.` prefix for all paths is simply removed.
+
+
+# Bot folder
+
+You can add folders to the bot folders for special features.  
+The special bot folder structure looks like this:
+```ex
+./bots          # this is your normal 'bots' folder where all bots are
+  /super_bot    # In our example we use the bot 'super_bot'
+    bot.toml    # This is the normal bot config file
+    /music
+    /playlists
+    /avatars
+```
+
+- `music`: You can add music files into this folder and the bot will look in this folder first before in the global music search path.
+- `playlists`: The bot will automatically manage playlists which you create in this folder. But you can add or remove them manually too.
+- `avatars`: The bot will look for avatars in this folder.
+  - `play*`: Whenever a song is played without icon the bot will choose a random file starting with `play`. For example `play1.png` or `play_totoro.jpg`
+  - `sleep*`: When playback stops the bot will pick a random file starting with `sleep`. For example `sleep.png` or `sleepCat.svg`
+
+Note that by default the folders are not created. The bot might create them automatically when necessary, but you can create and use them just as well.
