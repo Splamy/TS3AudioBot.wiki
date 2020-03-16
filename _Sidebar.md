@@ -23,3 +23,8 @@
 * [Groups](Rights#groups)
 * [Commandsystem](Rights#rights-and-the-commandsystem)
 * [Tips 'n Tricks](Rights#tips-n-tricks)
+
+# [[Configuration]]
+* [Basics](Configuration#basics)
+* [Root and Bot config](Configuration#root-and-bot-config)
+* [Bot Folders](Configuration#bot-folder)
