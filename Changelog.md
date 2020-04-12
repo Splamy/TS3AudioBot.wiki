@@ -1,5 +1,9 @@
 A list of notable (breaking) changes.
 
+### `f913536594129656f9758b4332555a207d9dc09c` - 2020-03-24
+- `!bot info client` now returns a `Client` object instead of `ClientInfo`  
+  Check the openapi doc if you need to adjust your json fields
+
 ### `eba64d4c040a88a4502e47a03d62fadbac54b70f` - 2019-11-18
 - The `TS3Client` folder and namespace has been moved to `TSLib`. This should affect plugins which reference the ts client library directly.
 
