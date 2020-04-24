@@ -142,8 +142,9 @@ Found the following songs. Use "!select <number>" to play.
 
 **A**: `HTTP Error 429: Too Many Requests` means you are hitting the rate limiting of YouTube.  
 There is nothing we can do about this.  
-Try waiting a few hours before starting the next request.
-[youtube-dl also has an FAQ Entry for this](https://github.com/ytdl-org/youtube-dl#http-error-429-too-many-requests-or-402-payment-required)
+- Try waiting a few hours before starting the next request.
+- Try delete your youtube-dl cache folder ([see our issue](https://github.com/Splamy/TS3AudioBot/issues/772#issuecomment-616799057), [or youtube-dl issue](https://github.com/ytdl-org/youtube-dl/issues/23638))
+- [youtube-dl also has an FAQ Entry for this](https://github.com/ytdl-org/youtube-dl#http-error-429-too-many-requests-or-402-payment-required)
 
 ### Streams stop
 **Q**: Radiostreams randomly stop or are interrupted.
