@@ -10,7 +10,7 @@ If you are using our project feel free to add your project url here.
 - https://www.srkhost.eu
 - ~~https://smnbots.net~~
 - https://gosbot.de
-- https://www.yourcustomhost.net/p/musicbot/
+- ~~https://www.yourcustomhost.net/p/musicbot/~~
 
 ## Projects
 - https://radioon.de
