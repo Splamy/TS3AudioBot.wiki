@@ -15,4 +15,4 @@ Here is the whole string:
 Have fun editing the style. 😀
 
 
-### Remember that every time you update the bot you will have to do the same thing you did on step 1.
+### Remember that every time you update the bot you will have to do the same thing you did on step 1 and 2.
