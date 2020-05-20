@@ -9,7 +9,7 @@ Go to the `index.html` file and modify it like this:
 Create a file called `style.css` in the WebInterface folder.
 Here is the whole string:
 
-[pastebin.com/BKm84xNd](https://pastebin.com/BKm84xNd)
+[pastebin.com/BKm84xNd](https://pastebin.com/raw/BKm84xNd)
 
 ## Step 3
 Have fun editing the style. 😀
