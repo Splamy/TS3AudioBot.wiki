@@ -10,12 +10,16 @@ Then overwrite content with the following template:
 
 	<targets>
 		<!-- Config log to file -->
-		<target layout="${longdate}|${pad:padding=5:inner=${level:uppercase=true}}|${callsite:includeNamespace=false} ${message}${onexception:${newline}${exception:format=tostring}}" name="logfile" xsi:type="File" fileName="ts3audiobot.log" />
+		<target xsi:type="File"
+		        name="logfile"
+		        encoding="utf-8"
+		        fileName="${currentdir}/logs/ts3audiobot_${cached:${date:format=yyyy-MM-dd_HH_mm_ss}}.log"
+		        layout="${longdate}|${pad:padding=5:inner=${level:uppercase=true}}|${mdlc:item=BotId}|${callsite:includeNamespace=false} ${message}${onexception:${newline}${exception:format=tostring}}" />
 		<!-- Config log to console -->
 		<target xsi:type="ColoredConsole"
 		        name="console"
 		        encoding="utf-8"
-		        layout="${time}|${pad:padding=5:inner=${level:uppercase=true}} ${message}">
+		        layout="${time}|${pad:padding=5:inner=${level:uppercase=true}}|${mdlc:item=BotId}| ${message}">
 			<highlight-row condition="level == LogLevel.Info" foregroundColor="Cyan"/>
 			<highlight-row condition="level == LogLevel.Warn" foregroundColor="Yellow"/>
 			<highlight-row condition="level == LogLevel.Error" foregroundColor="Red"/>
