@@ -164,6 +164,34 @@ You can mitigate this in multiple ways:
   You also can easily do that from the console with `dotnet remove TS3AudioBot package GitVersionTask`
 - Remove [these lines](https://github.com/Splamy/TS3AudioBot/blob/eed3b683118207168f421048bb30b67d39f0f221/TS3AudioBot/TS3AudioBot.csproj#L37-L40) from the `TS3AudioBot/TS3AudioBot.csproj` file. This is the same as the previous option but without UI or VS.
 
+### Autostart
+**Q**: How can I autostart the bot when my server starts?
+
+**A**: You can choose **any of these**:
+- Start the bot inside `screen` or `tmux`
+- Create a systemd service:
+
+1. Create a new user called teamspeak: `useradd -m teamspeak`
+1. Download the native bot build into `/home/teamspeak/TS3AudioBot/` so that the binary is in `/home/teamspeak/TS3AudioBot/TS3AudioBot`
+1. Create the file `/etc/systemd/system/ts3audiobot.service`:
+    ```ini
+    [Unit]
+    Description=TS3AudioBot
+    After=teamspeak.service
+
+    [Service]
+    Type=simple
+    User=teamspeak
+    Group=teamspeak
+    KillSignal=SIGINT
+    Restart=on-failure
+    RestartSec=10
+    WorkingDirectory=/home/teamspeak/TS3AudioBot/
+    ExecStart=/home/teamspeak/TS3AudioBot/TS3AudioBot
+    ```
+1. Run `systemctl daemon-reload`
+1. Enable and start the service: `systemctl enable --now ts3audiobot`
+
 &nbsp;  
 &nbsp;  
 &nbsp;  
