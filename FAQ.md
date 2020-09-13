@@ -119,8 +119,8 @@ Or take a look at the [rights documentations](https://github.com/Splamy/TS3Audio
 
 **A**: If you just want a `!yt` and `!ytp`/`!yta` command, simply add those two aliases:  
 `!alias add yt "!search from youtube (!param 0)"`  
-`!alias add ytp "!x (!search from youtube (!param 0)) (!search play 0)"`  
-`!alias add yta "!x (!search from youtube (!param 0)) (!search add 0)"`  
+`!alias add ytp "!xecute (!search from youtube (!param 0)) (!search play 0)"`  
+`!alias add yta "!xecute (!search from youtube (!param 0)) (!search add 0)"`  
 
 then you can use:  
 
