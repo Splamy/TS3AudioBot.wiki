@@ -188,6 +188,9 @@ You can mitigate this in multiple ways:
     RestartSec=10
     WorkingDirectory=/home/teamspeak/TS3AudioBot/
     ExecStart=/home/teamspeak/TS3AudioBot/TS3AudioBot
+
+    [Install]
+    WantedBy=multi-user.target
     ```
 1. Run `systemctl daemon-reload`
 1. Enable and start the service: `systemctl enable --now ts3audiobot`
