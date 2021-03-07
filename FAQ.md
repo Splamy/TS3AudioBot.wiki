@@ -137,6 +137,11 @@ Found the following songs. Use "!select <number>" to play.
 `!yta rammstein sonne` will search and queue the first result.
 <hr>
 
+### Login to Webinterface
+**Q**: How can I log into the webinterface?
+
+**A**: Send `!api token` to the audiobot in a private chat and copy the answer into the login field on the webinterface.
+
 ### 429 Too Many Requests
 **Q**: I'm getting something like `HTTP Error 429: Too Many Requests`
 
@@ -146,6 +151,7 @@ There is nothing we can do about this.
 - Try delete your youtube-dl cache folder ([see our issue](https://github.com/Splamy/TS3AudioBot/issues/772#issuecomment-616799057), [or youtube-dl issue](https://github.com/ytdl-org/youtube-dl/issues/23638))
 - [youtube-dl also has an FAQ Entry for this](https://github.com/ytdl-org/youtube-dl#http-error-429-too-many-requests-or-402-payment-required)
 - Use a [proxy for youtube-dl](https://github.com/ytdl-org/youtube-dl/blob/master/README.md#configuration), some free services are listed in [this issue comment](https://github.com/Splamy/TS3AudioBot/issues/819#issuecomment-651351082)
+<hr>
 
 ### Streams stop
 **Q**: Radiostreams randomly stop or are interrupted.
@@ -154,6 +160,7 @@ There is nothing we can do about this.
 You can mitigate this in multiple ways:
 - Set `!repeat one`: This will simply try to restart the stream multiple times when it stops.
 - Create a playlist and put one (or more fallback streams) in it. Then start it with `!list play <name>` and set `!repeat all`
+<hr>
 
 ### GitVersionTask
 **Q**: I'm getting errors in my build with `GetAssemblyVersion` or `GitVersionTask`.
@@ -163,6 +170,7 @@ You can mitigate this in multiple ways:
 - Remove the `GitVersionTask` NuGet package from the Ts3AudioBot project ([How to in VS](https://docs.microsoft.com/en-us/nuget/tools/package-manager-ui#uninstalling-a-package))  
   You also can easily do that from the console with `dotnet remove TS3AudioBot package GitVersionTask`
 - Remove [these lines](https://github.com/Splamy/TS3AudioBot/blob/eed3b683118207168f421048bb30b67d39f0f221/TS3AudioBot/TS3AudioBot.csproj#L37-L40) from the `TS3AudioBot/TS3AudioBot.csproj` file. This is the same as the previous option but without UI or VS.
+<hr>
 
 ### Autostart
 **Q**: How can I autostart the bot when my server starts?
