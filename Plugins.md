@@ -55,39 +55,48 @@ Here is a basic overview of the Plugin lifecycle and usage.
 
 ```csharp
 using System;
+using System.Threading.Tasks;
 using TS3AudioBot;
 using TS3AudioBot.Audio;
 using TS3AudioBot.CommandSystem;
 using TS3AudioBot.Plugins;
+using TSLib.Full.Book;
 
-public class NowPlaying : IBotPlugin /* or ICorePlugin */ {
+public class NowPlaying : IBotPlugin /* or ICorePlugin */
+{
     private PlayManager playManager;
     private Ts3Client ts3Client;
+    private Connection serverView;
 
     // Your dependencies will be injected into the constructor of your class.
-    public NowPlaying(PlayManager playManager, Ts3Client ts3Client) {
+    public NowPlaying(PlayManager playManager, Ts3Client ts3Client, Connection serverView)
+    {
         this.playManager = playManager;
         this.ts3Client = ts3Client;
+        this.serverView = serverView;
     }
 
     const string NowPlayingTag = " [Now Playing]";
     string lastName = null;
 
     // The Initialize method will be called when all modules were successfully injected.
-    public void Initialize() {
+    public void Initialize()
+    {
         playManager.AfterResourceStarted += Start;
         playManager.PlaybackStopped += Stop;
     }
 
-    private void Start(object sender, EventArgs e) {
-        var self = ts3Client.GetSelf();
-        if (!self.Ok) return;
-        lastName = self.Value.Name;
-        ts3Client.ChangeName(lastName.EndsWith(NowPlayingTag) ? lastName : lastName + NowPlayingTag);
+    private async Task Start(object sender, EventArgs e)
+    {
+        var self = serverView.OwnClient;
+        if (self == null) return;
+        lastName = self.Name;
+        await ts3Client.ChangeName(lastName.EndsWith(NowPlayingTag) ? lastName : lastName + NowPlayingTag);
     }
 
-    private void Stop(object sender, EventArgs e) {
-        if(lastName != null) ts3Client.ChangeName(lastName);
+    private async Task Stop(object sender, EventArgs e)
+    {
+        if (lastName != null) await ts3Client.ChangeName(lastName);
     }
 
     // You should prefer static methods which get the modules injected via parameter unless
@@ -101,7 +110,8 @@ public class NowPlaying : IBotPlugin /* or ICorePlugin */ {
             return "hello " + name + ". We are currently not playing.";
     }
 
-    public void Dispose() {
+    public void Dispose()
+    {
         // Don't forget to unregister everything you have subscribed to,
         // otherwise your plugin will remain in a zombie state
         playManager.AfterResourceStarted -= Start;
