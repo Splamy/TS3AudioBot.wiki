@@ -20,7 +20,7 @@ Whenever you feel lost or don't know how a command works you can send
 to get more information about a certain command
 
 ## Subcommands
-Sone commands have so called 'subcommands', for example
+Some commands have so called 'subcommands', for example
 ```swift
 !history play <num>
 !history rename <old> <new>
