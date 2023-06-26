@@ -141,6 +141,7 @@ Found the following songs. Use "!select <number>" to play.
 **Q**: How can I log into the webinterface?
 
 **A**: Send `!api token` to the audiobot in a private chat and copy the answer into the login field on the webinterface.
+<hr>
 
 ### 429 Too Many Requests
 **Q**: I'm getting something like `HTTP Error 429: Too Many Requests`
